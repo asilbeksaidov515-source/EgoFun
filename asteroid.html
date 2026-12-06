@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asteroid Zarbasi — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .wrap { max-width: 780px; margin: 0 auto; padding: 14px 20px 60px; }
+    .panel {
+      background: #f8fafc; border: 2px solid #111; border-radius: 16px; padding: 22px; margin-bottom: 18px;
+    }
+    .slider-row { margin: 16px 0; }
+    .slider-row label { display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; cursor: pointer; }
+    .result-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px;
+    }
+    @media (max-width: 600px) { .result-grid { grid-template-columns: 1fr; } }
+    .stat-box {
+      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; text-align: center;
+    }
+    .stat-val { font-size: 20px; font-weight: 900; color: #dc2626; margin-top: 4px; }
+    .btn-launch {
+      width: 100%; padding: 13px; background: #dc2626; color: #fff; border: none;
+      border-radius: 12px; font-size: 16px; font-weight: 900; cursor: pointer;
+    }
+    .btn-launch:hover { background: #b91c1c; }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">☄️ Asteroid Zarbasi</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="panel">
+      <h1 style="font-size:24px; font-weight:900;">Asteroid Zarbasi Simulyatori</h1>
+      <p style="color:#475569; font-size:14px;">Asteroid diametri (m) va tezligini (km/s) sozlab, zarba oqibatini hisoblang.</p>
+
+      <div class="slider-row">
+        <label><span>Asteroid diametri:</span><span id="diamLabel">250 m</span></label>
+        <input type="range" id="diamInput" min="10" max="2000" step="10" value="250" oninput="calcImpact()" />
+      </div>
+
+      <div class="slider-row">
+        <label><span>Tezligi:</span><span id="speedLabel">25 km/s</span></label>
+        <input type="range" id="speedInput" min="10" max="70" step="1" value="25" oninput="calcImpact()" />
+      </div>
+
+      <button class="btn-launch" onclick="animateImpact()">💥 Zarbani sinash</button>
+      <div id="animStatus" style="text-align:center; font-weight:800; margin-top:10px; color:#b91c1c;"></div>
+
+      <div class="result-grid">
+        <div class="stat-box">
+          <div style="font-size:12px; color:#64748b; font-weight:700;">Krater diametri</div>
+          <div class="stat-val" id="craterVal">—</div>
+        </div>
+        <div class="stat-box">
+          <div style="font-size:12px; color:#64748b; font-weight:700;">Xavfli zona radiusi</div>
+          <div class="stat-val" id="blastVal">—</div>
+        </div>
+        <div class="stat-box">
+          <div style="font-size:12px; color:#64748b; font-weight:700;">Energiya (Trotil ekv.)</div>
+          <div class="stat-val" id="energyVal">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calcImpact() {
+      const d = Number(document.getElementById("diamInput").value);
+      const v = Number(document.getElementById("speedInput").value);
+      document.getElementById("diamLabel").textContent = d.toLocaleString("fr-FR") + " m";
+      document.getElementById("speedLabel").textContent = v + " km/s";
+
+      const radius = d / 2;
+      const volume = (4 / 3) * Math.PI * Math.pow(radius, 3);
+      const massKg = volume * 3000;
+      const kineticJ = 0.5 * massKg * Math.pow(v * 1000, 2);
+      const megatons = kineticJ / 4.184e15;
+
+      const craterKm = (0.07 * Math.pow(d, 0.78) * Math.pow(v / 20, 0.44)).toFixed(1);
+      const blastKm = (1.8 * Math.pow(megatons, 0.33)).toFixed(1);
+
+      document.getElementById("craterVal").textContent = craterKm + " km";
+      document.getElementById("blastVal").textContent = blastKm + " km";
+      document.getElementById("energyVal").textContent = megatons < 1
+        ? (megatons * 1000).toFixed(1) + " kilotonna"
+        : megatons.toFixed(1) + " megatonna";
+    }
+
+    function animateImpact() {
+      const el = document.getElementById("animStatus");
+      el.textContent = "☄️ Asteroid atmosferaga kirdi...";
+      setTimeout(() => { el.textContent = "🔥 Zarba qayd etildi! Tafsilotlar pastda."; }, 700);
+    }
+
+    calcImpact();
+  </script>
+</body>
+</html>

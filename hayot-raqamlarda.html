@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hayoting Raqamlarda — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .wrap { max-width: 720px; margin: 0 auto; padding: 14px 20px 60px; }
+    .card-box { background: #fff1f2; border: 2px solid #be123c; border-radius: 16px; padding: 22px; }
+    .inp { padding: 10px 14px; font-size: 16px; border: 2px solid #111; border-radius: 10px; width: 140px; }
+    .btn { padding: 10px 18px; font-size: 15px; font-weight: 800; border: none; border-radius: 10px; background: #be123c; color: #fff; cursor: pointer; }
+    .stat-list { margin-top: 18px; display: grid; gap: 10px; }
+    .stat-row { background: #fff; border: 1.5px solid #fda4af; border-radius: 12px; padding: 12px 16px; font-weight: 800; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">❤️ Hayoting Raqamlarda</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="card-box">
+      <h1 style="font-size:22px; font-weight:900; color:#881337;">Yoshingizni kiriting (yilda):</h1>
+      <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
+        <input type="number" id="ageInp" class="inp" value="20" min="1" max="120" />
+        <button class="btn" onclick="calcLife()">Hisoblash</button>
+      </div>
+      <div class="stat-list" id="lifeStats"></div>
+    </div>
+  </div>
+
+  <script>
+    function calcLife() {
+      const age = Math.max(1, Number(document.getElementById("ageInp").value || 20));
+      const days = Math.round(age * 365.25);
+      const heartbeats = days * 24 * 60 * 72;
+      const breaths = days * 24 * 60 * 16;
+      const walkKm = Math.round(days * 4.5);
+
+      document.getElementById("lifeStats").innerHTML = `
+        <div class="stat-row"><span>Yashagan kunlaringiz:</span><span>${days.toLocaleString("fr-FR")} kun</span></div>
+        <div class="stat-row"><span>Taxminiy yurak urishi:</span><span>${heartbeats.toLocaleString("fr-FR")} marta</span></div>
+        <div class="stat-row"><span>Taxminiy nafas olish:</span><span>${breaths.toLocaleString("fr-FR")} marta</span></div>
+        <div class="stat-row"><span>Taxminiy yurgan masofa:</span><span>${walkKm.toLocaleString("fr-FR")} km</span></div>
+      `;
+    }
+    calcLife();
+  </script>
+</body>
+</html>

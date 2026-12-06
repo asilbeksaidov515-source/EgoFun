@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahsga Nuqta Qo‘yamiz! — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .wrap { max-width: 720px; margin: 0 auto; padding: 14px 20px 60px; }
+    .debate-card {
+      background: #eff6ff; border: 2px solid #1e3a8a; border-radius: 16px; padding: 22px; margin-bottom: 18px;
+    }
+    .vote-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    .v-btn { padding: 12px; border-radius: 12px; border: 2px solid #1e3a8a; background: #fff; font-weight: 800; cursor: pointer; }
+    .v-btn:hover { background: #dbeafe; }
+    .poll-bar { height: 22px; background: #dbeafe; border-radius: 99px; overflow: hidden; display: flex; }
+    .poll-a { background: #2563eb; height: 100%; transition: width 0.3s; }
+    .poll-b { background: #f97316; height: 100%; transition: width 0.3s; }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">🗣️ Bahsga Nuqta Qo‘yamiz!</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="debate-card">
+      <h1 style="font-size:22px; font-weight:900; color:#1e3a8a;">Qaysi biri qulayroq: kompyuter (noutbuk) yoki planshet/telefon?</h1>
+      <div class="vote-btns">
+        <button class="v-btn" onclick="vote('a')">💻 Kompyuter / Noutbuk</button>
+        <button class="v-btn" onclick="vote('b')">📱 Planshet / Telefon</button>
+      </div>
+      <div class="poll-bar">
+        <div class="poll-a" id="barA" style="width:50%"></div>
+        <div class="poll-b" id="barB" style="width:50%"></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800; margin-top:8px;">
+        <span id="lblA">50%</span>
+        <span id="lblB">50%</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let aVotes = 12, bVotes = 12;
+    function vote(side) {
+      if (side === 'a') aVotes++; else bVotes++;
+      const total = aVotes + bVotes;
+      const pctA = Math.round((aVotes / total) * 100);
+      const pctB = 100 - pctA;
+      document.getElementById("barA").style.width = pctA + "%";
+      document.getElementById("barB").style.width = pctB + "%";
+      document.getElementById("lblA").textContent = `Kompyuter: ${pctA}% (${aVotes})`;
+      document.getElementById("lblB").textContent = `Planshet/Tel: ${pctB}% (${bVotes})`;
+    }
+    vote('a'); aVotes--; vote('b'); bVotes--;
+  </script>
+</body>
+</html>

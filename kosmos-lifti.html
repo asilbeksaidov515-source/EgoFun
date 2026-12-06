@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kosmosga Lift — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: linear-gradient(180deg, #090d16 0%, #1e1b4b 35%, #38bdf8 85%, #bae6fd 100%); min-height: 100vh; color: #fff; }
+    .topbar { background: #fff; color: #111; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 16px 20px 70px; }
+    .alt-panel {
+      background: rgba(15, 23, 42, 0.85); border: 2px solid #c084fc;
+      border-radius: 16px; padding: 16px 20px; text-align: center; margin-bottom: 18px;
+    }
+    .alt-num { font-size: 32px; font-weight: 900; color: #f0abfc; }
+    .btn-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .lift-btn {
+      padding: 8px 14px; border-radius: 10px; border: 1.5px solid #e879f9;
+      background: rgba(255,255,255,0.12); color: #fff; font-weight: 800; cursor: pointer; font-size: 13px;
+    }
+    .lift-btn:hover { background: rgba(232, 121, 249, 0.3); }
+    .layer-card {
+      background: rgba(15, 23, 42, 0.72); border: 1.5px solid rgba(255,255,255,0.22);
+      border-radius: 16px; padding: 18px; margin-bottom: 120px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">🚀 Kosmosga Lift</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="alt-panel">
+      <div class="alt-num" id="altDisplay">0 m (0 km)</div>
+      <div id="envDisplay" style="font-size:14px; color:#e9d5ff; margin-top:4px;">Yer yuzasi • Harorat: +20°C</div>
+      <div class="btn-row">
+        <button class="lift-btn" onclick="jumpTo(0)">🏠 Yer (0 m)</button>
+        <button class="lift-btn" onclick="jumpTo(0.09)">✈️ Samolyot (10.7 km)</button>
+        <button class="lift-btn" onclick="jumpTo(0.42)">🛰️ XKS (408 km)</button>
+        <button class="lift-btn" onclick="jumpTo(0.85)">🌙 Oy (384 400 km)</button>
+      </div>
+    </div>
+
+    <div id="layersList"></div>
+  </div>
+
+  <script>
+    const layers = [
+      { pos: 0.02, title: "🏙️ Shahar va binolar", dist: "Balandlik: 120 m", temp: "+18°C", info: "Zamonaviy ko‘p qavatli binolar va minoralar hududi." },
+      { pos: 0.14, title: "🏔️ Everest cho‘qqisi", dist: "Balandlik: 8 848.86 m (8.85 km)", temp: "-36°C", info: "Yer yuzidagi eng baland tog‘ cho‘qqisi." },
+      { pos: 0.28, title: "✈️ Yo‘lovchi samolyoti parvozi", dist: "Balandlik: 10 687 m (10.7 km)", temp: "-54°C", info: "Laynerlar havo qarshiligi kam bo‘lgan stratosfera yaqinida uchadi." },
+      { pos: 0.45, title: "🛰️ Xalqaro Kosmik Stansiya (XKS)", dist: "Balandlik: 408 km", temp: "-120°C / +120°C", info: "Kosmonavtlar Yer atrofida taxminan 27 600 km/soat tezlikda aylanadi." },
+      { pos: 0.68, title: "🌌 Past Yer orbitasi va kosmik fazo", dist: "Balandlik: 1 000+ km", temp: "-270°C", info: "Havo deyarli yo‘q, yulduzlar va sayyoralar ko‘rinadi." },
+      { pos: 0.88, title: "🌕 Oy orbitasi", dist: "Masofa: 384 400 km", temp: "-130°C / +120°C", info: "Yerning tabiiy yo‘ldoshi — Oy." }
+    ];
+
+    const list = document.getElementById("layersList");
+    list.innerHTML = layers.map(l => `
+      <div class="layer-card">
+        <h2 style="font-size:20px; font-weight:900;">${l.title}</h2>
+        <div style="font-size:13px; color:#f0abfc; font-weight:800; margin:4px 0;">${l.dist} • Harorat: ${l.temp}</div>
+        <p style="font-size:14px; color:#e2e8f0;">${l.info}</p>
+      </div>
+    `).join("");
+
+    function jumpTo(ratio) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo({ top: maxScroll * ratio, behavior: "smooth" });
+    }
+
+    window.addEventListener("scroll", () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const r = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      const km = Math.round(Math.pow(r, 2.6) * 384400);
+      const m = km * 1000;
+      document.getElementById("altDisplay").textContent = `${m.toLocaleString("fr-FR")} m (${km.toLocaleString("fr-FR")} km)`;
+    });
+  </script>
+</body>
+</html>

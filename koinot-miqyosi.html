@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koinot Miqyosi — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: #090d16; color: #fff; }
+    .topbar { background: #fff; color: #111; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 16px 20px 60px; }
+    .scale-box { background: #111827; border: 2px solid #60a5fa; border-radius: 16px; padding: 20px; text-align: center; }
+    .obj-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(147,197,253,0.3); border-radius: 14px; padding: 16px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">🪐 Koinot Miqyosi</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="scale-box">
+      <h1 style="font-size:24px; font-weight:900; color:#93c5fd;">Koinot Miqyosi (Metrik o‘lchovlar)</h1>
+      <input type="range" id="sRange" min="0" max="5" step="1" value="0" style="width:100%; margin:14px 0;" oninput="showScale()" />
+      <div id="scaleView"></div>
+    </div>
+  </div>
+
+  <script>
+    const items = [
+      { emoji: "🧍", name: "Inson bo‘yi", size: "1.75 m", desc: "Kundalik o‘lchov birligimiz." },
+      { emoji: "✈️", name: "Yo‘lovchi samolyot uzunligi", size: "70 m", desc: "Katta laynerning uzunligi." },
+      { emoji: "🏔️", name: "Everest balandligi", size: "8 848.86 m (8.85 km)", desc: "Yer yuzidagi eng baland tog‘." },
+      { emoji: "🌍", name: "Yer diametri", size: "12 742 km", desc: "Biz yashayotgan sayyora." },
+      { emoji: "☀️", name: "Quyosh diametri", size: "1 392 700 km", desc: "Quyosh tizimidagi yulduz — Yerdan ~109 marta katta." },
+      { emoji: "🌌", name: "Somon Yo‘li galaktikasi kengligi", size: "~100 000 yorug‘lik yili", desc: "Yuzlab milliard yulduzlarni birlashtirgan galaktika." }
+    ];
+
+    function showScale() {
+      const i = Number(document.getElementById("sRange").value);
+      const it = items[i];
+      document.getElementById("scaleView").innerHTML = `
+        <div class="obj-card">
+          <div style="font-size:46px;">${it.emoji}</div>
+          <h2 style="font-size:22px; font-weight:900; margin-top:6px;">${it.name}</h2>
+          <div style="color:#60a5fa; font-weight:900; margin:4px 0;">O‘lchami: ${it.size}</div>
+          <p style="color:#cbd5e1; font-size:14px;">${it.desc}</p>
+        </div>
+      `;
+    }
+    showScale();
+  </script>
+</body>
+</html>

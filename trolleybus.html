@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qiyin Tanlov — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .wrap { max-width: 720px; margin: 0 auto; padding: 14px 20px 60px; text-align: center; }
+    .dilemma-card {
+      background: #f8fafc; border: 2px solid #111; border-radius: 18px; padding: 24px;
+    }
+    .path-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+    @media (max-width: 560px) { .path-grid { grid-template-columns: 1fr; } }
+    .path-btn {
+      padding: 18px 14px; border-radius: 14px; border: 2px solid #111;
+      background: #fff; font-weight: 800; cursor: pointer; font-size: 15px;
+      transition: transform 0.12s, background 0.12s;
+    }
+    .path-btn:hover { transform: translateY(-2px); background: #eff6ff; }
+    .outcome-box {
+      margin-top: 16px; padding: 14px; border-radius: 12px;
+      background: #fef9c3; font-weight: 800; display: none;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">🚃 Qiyin Tanlov</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="dilemma-card">
+      <div style="font-size:12px; font-weight:800; color:#64748b;" id="qCounter">SAVOL 1 / 4</div>
+      <h1 style="font-size:22px; font-weight:900; margin-top:6px;" id="qTitle"></h1>
+      <div class="path-grid" id="pathGrid"></div>
+      <div class="outcome-box" id="outcomeBox"></div>
+    </div>
+  </div>
+
+  <script>
+    const scenarios = [
+      {
+        q: "Tramvay tormozi ishlamay qoldi: 1-yo‘lda 1 ta kishi, 2-yo‘lda 4 ta kishi turibdi. Qaysi yo‘lni tanlaysiz?",
+        a: "1-yo‘lga burish (1 kishi)",
+        b: "2-yo‘lda to‘g‘ri yurish (4 kishi)",
+        resA: "Siz kamroq zarar ko‘riladigan yo‘lni tanladingiz.",
+        resB: "Siz aralashmaslik yo‘lini tutdingiz."
+      },
+      {
+        q: "Bir xil tezlikda kelayotgan ikki poyezd: biri 500 kg yuk bilan, ikkinchisi 2 000 kg yuk bilan. Qaysi biri to‘xtashga ko‘proq masofa bosadi?",
+        a: "500 kg yukli poyezd",
+        b: "2 000 kg yukli poyezd",
+        resA: "Massasi kichikroq jismni to‘xtatish osonroq.",
+        resB: "Fizika qonuniga ko‘ra massasi katta (2 000 kg) jismning inersiyasi yuqori bo‘ladi."
+      },
+      {
+        q: "Safarga chiqyapsiz: 12 litr sig‘imli ryukzakka faqat bittasini sig‘dira olasiz:",
+        a: "Suv filtri va 3 litr suv",
+        b: "Katta qalin kitoblar to‘plami",
+        resA: "Amaliy omon qolish tanlovi — suv eng muhim resurs.",
+        resB: "Bilim — kuch, lekin yo‘lda suv muhimroq bo‘lishi mumkin."
+      },
+      {
+        q: "Yangi o‘yin yaratishda nimaga ko‘proq e’tibor berasiz?",
+        a: "Tezkor ishlash va qulay boshqaruv",
+        b: "Murakkab menyu va ko‘p bezak",
+        resA: "Foydalanuvchi tajribasi uchun eng to‘g‘ri tanlov!"
+      }
+    ];
+
+    let idx = 0;
+
+    function renderQ() {
+      const s = scenarios[idx];
+      document.getElementById("qCounter").textContent = `SAVOL ${idx + 1} / ${scenarios.length}`;
+      document.getElementById("qTitle").textContent = s.q;
+      document.getElementById("outcomeBox").style.display = "none";
+      document.getElementById("pathGrid").innerHTML = `
+        <button class="path-btn" onclick="choose('${s.resA.replace(/'/g, "\'")}')">🛤️ ${s.a}</button>
+        <button class="path-btn" onclick="choose('${s.resB.replace(/'/g, "\'")}')">🛤️ ${s.b}</button>
+      `;
+    }
+
+    function choose(msg) {
+      const box = document.getElementById("outcomeBox");
+      box.textContent = msg;
+      box.style.display = "block";
+      setTimeout(() => {
+        idx = (idx + 1) % scenarios.length;
+        renderQ();
+      }, 1700);
+    }
+
+    renderQ();
+  </script>
+</body>
+</html>

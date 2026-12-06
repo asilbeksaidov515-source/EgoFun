@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hayot Chek-listi — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .wrap { max-width: 680px; margin: 0 auto; padding: 14px 20px 60px; }
+    .box { background: #fff; border: 2px solid #0f172a; border-radius: 16px; padding: 22px; }
+    .chk-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px dashed #e2e8f0; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">✅ Hayot Chek-listi</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="box">
+      <h1 style="font-size:22px; font-weight:900;">Hayotiy tajribalar ro‘yxati</h1>
+      <div id="progText" style="color:#2563eb; font-weight:800; margin:6px 0 14px;">Bajarildi: 0 / 6</div>
+      <div id="listArea"></div>
+    </div>
+  </div>
+
+  <script>
+    const tasks = [
+      "🚲 Velosipedda 10 km masofa bosish",
+      "📚 10 ta foydali kitobni oxirigacha o‘qish",
+      "🏔️ Tog‘ cho‘qqisiga chiqish yoki tabiat qo‘ynida sayr",
+      "💻 O‘z shaxsiy sayt yoki ilovangni ishga tushirish",
+      "🌱 O‘z qo‘ling bilan daraxt yoki gul ekish",
+      "🤝 Kimningdir og‘irini yengil qilishga yordam berish"
+    ];
+    const state = new Array(tasks.length).fill(false);
+
+    function drawList() {
+      const done = state.filter(Boolean).length;
+      document.getElementById("progText").textContent = `Bajarildi: ${done} / ${tasks.length}`;
+      document.getElementById("listArea").innerHTML = tasks.map((t, i) => `
+        <label class="chk-row" onclick="toggleTask(${i}, event)">
+          <input type="checkbox" ${state[i] ? "checked" : ""} />
+          <span style="${state[i] ? 'text-decoration:line-through; color:#64748b;' : ''}">${t}</span>
+        </label>
+      `).join("");
+    }
+
+    function toggleTask(i, e) {
+      if (e.target.tagName !== "INPUT") state[i] = !state[i];
+      else state[i] = e.target.checked;
+      drawList();
+    }
+    drawList();
+  </script>
+</body>
+</html>

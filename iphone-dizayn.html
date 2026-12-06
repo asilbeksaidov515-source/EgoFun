@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O‘z Smartfoningni Yasa — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .wrap { max-width: 760px; margin: 0 auto; padding: 14px 20px 60px; }
+    .studio { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+    @media (max-width: 640px) { .studio { grid-template-columns: 1fr; } }
+    .phone-preview {
+      width: 220px; height: 420px; margin: 0 auto; border-radius: 36px;
+      border: 6px solid #1e293b; background: #38bdf8; position: relative;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.16); padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .cam-bump {
+      width: 78px; height: 78px; border-radius: 20px; background: rgba(255,255,255,0.28);
+      border: 2px solid rgba(255,255,255,0.6); display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6px; padding: 8px;
+    }
+    .lens { background: #0f172a; border-radius: 50%; border: 2px solid #64748b; }
+    .opt-box { background: #f8fafc; border: 2px solid #111; border-radius: 16px; padding: 18px; }
+    .swatch-row { display: flex; gap: 10px; margin: 10px 0 16px; flex-wrap: wrap; }
+    .swatch { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #111; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">📱 O‘z Smartfoningni Yasa</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="studio">
+      <div class="phone-preview" id="phoneFrame">
+        <div class="cam-bump" id="camBump">
+          <div class="lens"></div><div class="lens"></div><div class="lens"></div>
+        </div>
+        <div style="text-align:center; font-weight:900; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,0.35);">
+          EGO Phone Pro
+          <div id="specLine" style="font-size:12px; font-weight:700; margin-top:4px;">165 mm • 198 g</div>
+        </div>
+      </div>
+
+      <div class="opt-box">
+        <h2 style="font-size:20px; font-weight:900;">Korpus rangini tanlang</h2>
+        <div class="swatch-row">
+          <div class="swatch" style="background:#38bdf8" onclick="setColor('#38bdf8')"></div>
+          <div class="swatch" style="background:#f97316" onclick="setColor('#f97316')"></div>
+          <div class="swatch" style="background:#22c55e" onclick="setColor('#22c55e')"></div>
+          <div class="swatch" style="background:#a855f7" onclick="setColor('#a855f7')"></div>
+          <div class="swatch" style="background:#1e293b" onclick="setColor('#1e293b')"></div>
+        </div>
+
+        <h2 style="font-size:20px; font-weight:900;">Kamera linzalari soni</h2>
+        <div class="swatch-row">
+          <button class="back-btn" onclick="setLenses(1)">1 ta</button>
+          <button class="back-btn" onclick="setLenses(2)">2 ta</button>
+          <button class="back-btn" onclick="setLenses(3)">3 ta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let lensCount = 3;
+    function setColor(hex) {
+      document.getElementById("phoneFrame").style.background = hex;
+    }
+    function setLenses(n) {
+      lensCount = n;
+      const bump = document.getElementById("camBump");
+      bump.innerHTML = Array.from({ length: n }, () => `<div class="lens"></div>`).join("");
+      const weight = 175 + n * 8;
+      document.getElementById("specLine").textContent = `165 mm • ${weight} g • ${n} kamera`;
+    }
+    setLenses(3);
+  </script>
+</body>
+</html>

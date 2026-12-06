@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mukammal Parol — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .wrap { max-width: 640px; margin: 0 auto; padding: 14px 20px 60px; }
+    .box {
+      border: 2px solid #111; border-radius: 16px; padding: 22px; background: #fffbeb;
+    }
+    .pw-input {
+      width: 100%; padding: 14px 16px; font-size: 18px; border: 2px solid #111;
+      border-radius: 12px; margin: 12px 0 18px; outline: none; background: #fff;
+    }
+    .rule {
+      padding: 12px 14px; border-radius: 12px; margin-bottom: 10px;
+      display: flex; align-items: flex-start; gap: 10px; font-weight: 700; font-size: 14px;
+    }
+    .rule.pass { background: #dcfce7; border: 1.5px solid #16a34a; color: #14532d; }
+    .rule.fail { background: #fee2e2; border: 1.5px solid #ef4444; color: #7f1d1d; }
+    .win-banner {
+      background: #16a34a; color: #fff; padding: 16px; border-radius: 12px;
+      text-align: center; font-weight: 900; margin-top: 14px; display: none;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">🔐 Mukammal Parol</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="box">
+      <h1 style="font-size:24px; font-weight:900;">Mukammal Parol O‘yini</h1>
+      <p style="color:#475569; font-size:14px;">Barcha qoidalarga mos keladigan kuchli parol yarating!</p>
+
+      <input type="text" id="pwInput" class="pw-input" placeholder="Parolingizni kiriting..." oninput="checkRules()" />
+      <div id="rulesList"></div>
+
+      <div class="win-banner" id="winBanner">
+        🎉 Ajoyib! Siz barcha qoidalarni bajardingiz va mukammal parol tuzdingiz!
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const uzMonths = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentyabr", "oktyabr", "noyabr", "dekabr"];
+
+    const rules = [
+      { id: 1, text: "Kamida 8 ta belgidan iborat bo‘lsin", test: (p) => p.length >= 8 },
+      { id: 2, text: "Kamida bitta KATTA harf (A–Z) bo‘lsin", test: (p) => /[A-Z]/.test(p) },
+      { id: 3, text: "Kamida bitta raqam (0–9) bo‘lsin", test: (p) => /[0-9]/.test(p) },
+      { id: 4, text: "Kamida bitta maxsus belgi (!, @, #, $, %, *) bo‘lsin", test: (p) => /[!@#$%^&*]/.test(p) },
+      { id: 5, text: "Ichida o‘zbekcha oy nomi bo‘lsin (masalan: mart, may, dekabr)", test: (p) => uzMonths.some(m => p.toLowerCase().includes(m)) },
+      { id: 6, text: "Paroldagi barcha raqamlar yig‘indisi 25 dan katta bo‘lsin", test: (p) => {
+        const digits = p.match(/[0-9]/g);
+        if (!digits) return false;
+        const sum = digits.reduce((a, b) => a + Number(b), 0);
+        return sum > 25;
+      }},
+      { id: 7, text: "Ichida «ego» so‘zi qatnashsin", test: (p) => p.toLowerCase().includes("ego") }
+    ];
+
+    function checkRules() {
+      const val = document.getElementById("pwInput").value;
+      const container = document.getElementById("rulesList");
+      let passedCount = 0;
+      const html = [];
+
+      for (let i = 0; i < rules.length; i++) {
+        const r = rules[i];
+        const ok = r.test(val);
+        if (ok) passedCount++;
+        html.push(`
+          <div class="rule ${ok ? 'pass' : 'fail'}">
+            <span>${ok ? '✅' : '❌'}</span>
+            <span>${r.id}-qoida: ${r.text}</span>
+          </div>
+        `);
+        if (!ok) break;
+      }
+
+      container.innerHTML = html.reverse().join("");
+      document.getElementById("winBanner").style.display = (passedCount === rules.length) ? "block" : "none";
+    }
+
+    checkRules();
+  </script>
+</body>
+</html>

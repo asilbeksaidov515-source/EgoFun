@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toshlar Muvozanati — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .game-wrap { max-width: 720px; margin: 0 auto; padding: 10px 20px 50px; text-align: center; }
+    .hud {
+      display: flex; justify-content: space-around; background: #f8fafc;
+      border: 2px solid #111; border-radius: 14px; padding: 12px; margin-bottom: 14px; font-weight: 800;
+    }
+    canvas {
+      width: 100%; max-width: 660px; height: 420px;
+      border: 2px solid #111; border-radius: 16px;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 72%, #86efac 72%, #22c55e 100%);
+      display: block; margin: 0 auto 14px; touch-action: none; cursor: grab;
+    }
+    .controls { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-act {
+      padding: 10px 18px; border-radius: 10px; border: 2px solid #111;
+      font-weight: 800; cursor: pointer; background: #fff;
+    }
+    .btn-primary { background: #2563eb; color: #fff; border-color: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">🪨 Toshlar Muvozanati</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="game-wrap">
+    <div class="hud">
+      <div>Qo‘yilgan toshlar: <span id="scoreVal">0</span></div>
+      <div>Rekord: <span id="bestVal">0</span></div>
+      <div>Vazn: <span id="weightVal">0 kg</span></div>
+    </div>
+
+    <canvas id="c" width="660" height="420"></canvas>
+
+    <div class="controls">
+      <button class="btn-act btn-primary" onclick="dropStone()">⬇️ Toshni qo‘yish</button>
+      <button class="btn-act" onclick="rotateStone()">🔄 Toshni burish</button>
+      <button class="btn-act" onclick="restartGame()">♻️ Qayta boshlash</button>
+    </div>
+    <p id="statusMsg" style="margin-top:10px; font-weight:700; color:#334155;">Toshni chapga/o‘ngga surib muvozanat bilan qo‘ying!</p>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("c");
+    const ctx = canvas.getContext("2d");
+
+    const palettes = [
+      { fill: "#94a3b8", stroke: "#334155", kg: 28 },
+      { fill: "#d97706", stroke: "#78350f", kg: 42 },
+      { fill: "#78716c", stroke: "#292524", kg: 19 },
+      { fill: "#64748b", stroke: "#0f172a", kg: 35 },
+      { fill: "#b45309", stroke: "#451a03", kg: 24 }
+    ];
+
+    let placed = [];
+    let current = null;
+    let best = Number(localStorage.getItem("ego_stones_best") || 0);
+    let gameOver = false;
+
+    function makeStone() {
+      const p = palettes[placed.length % palettes.length];
+      return {
+        x: canvas.width / 2,
+        y: 65,
+        rx: Math.max(24, 58 - placed.length * 2.2),
+        ry: 14,
+        angle: 0,
+        fill: p.fill,
+        stroke: p.stroke,
+        kg: p.kg,
+        falling: false,
+        vy: 0
+      };
+    }
+
+    function restartGame() {
+      placed = [];
+      gameOver = false;
+      document.getElementById("statusMsg").textContent = "Toshni chapga/o‘ngga surib muvozanat bilan qo‘ying!";
+      current = makeStone();
+      updateHud();
+    }
+
+    function rotateStone() {
+      if (!current || gameOver) return;
+      current.angle += 0.25;
+    }
+
+    function dropStone() {
+      if (!current || gameOver || current.falling) return;
+      current.falling = true;
+      current.vy = 2;
+    }
+
+    function updateHud() {
+      document.getElementById("scoreVal").textContent = placed.length;
+      if (placed.length > best) {
+        best = placed.length;
+        localStorage.setItem("ego_stones_best", best);
+      }
+      document.getElementById("bestVal").textContent = best;
+      const totalKg = placed.reduce((s, item) => s + item.kg, 0);
+      document.getElementById("weightVal").textContent = totalKg + " kg";
+    }
+
+    let dragging = false;
+    canvas.addEventListener("pointerdown", (e) => {
+      if (!current || gameOver || current.falling) return;
+      dragging = true;
+      moveStoneTo(e);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!dragging || !current || current.falling) return;
+      moveStoneTo(e);
+    });
+    window.addEventListener("pointerup", () => dragging = false);
+
+    function moveStoneTo(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const x = (e.clientX - rect.left) * scaleX;
+      current.x = Math.max(60, Math.min(canvas.width - 60, x));
+    }
+
+    function drawStone(s) {
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(s.angle);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, s.rx, s.ry, 0, 0, Math.PI * 2);
+      ctx.fillStyle = s.fill;
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = s.stroke;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function step() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const groundY = canvas.height * 0.72;
+      ctx.fillStyle = "#15803d";
+      ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+
+      placed.forEach(drawStone);
+
+      if (current && !gameOver) {
+        if (current.falling) {
+          current.vy += 0.45;
+          current.y += current.vy;
+
+          const topStone = placed[placed.length - 1];
+          const targetY = topStone ? topStone.y - topStone.ry - current.ry + 2 : groundY - current.ry;
+
+          if (current.y >= targetY) {
+            current.y = targetY;
+            current.falling = false;
+
+            if (topStone) {
+              const offset = Math.abs(current.x - topStone.x);
+              const maxAllowed = topStone.rx * 0.78;
+              if (offset > maxAllowed) {
+                gameOver = true;
+                document.getElementById("statusMsg").textContent = `💥 Muvozanat buzildi! Natija: ${placed.length} ta tosh.`;
+                requestAnimationFrame(step);
+                return;
+              }
+            }
+
+            placed.push(current);
+            updateHud();
+            current = makeStone();
+          }
+        }
+        drawStone(current);
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    restartGame();
+    step();
+  </script>
+</body>
+</html>

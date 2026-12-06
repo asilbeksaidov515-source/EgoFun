@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Okean Tubiga Sayohat — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: #041e3a; color: #fff; }
+    .topbar { background: #fff; color: #111; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 14px 20px 70px; }
+    .depth-box {
+      position: sticky; top: 8px; z-index: 25;
+      background: rgba(8, 47, 73, 0.92); border: 2px solid #38bdf8;
+      border-radius: 16px; padding: 14px 20px; text-align: center; margin-bottom: 20px;
+      backdrop-filter: blur(6px);
+    }
+    .depth-num { font-size: 32px; font-weight: 900; color: #7dd3fc; }
+    .zone-tag { font-size: 13px; font-weight: 700; color: #bae6fd; margin-top: 2px; }
+    .creature-card {
+      background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(125, 211, 252, 0.35);
+      border-radius: 16px; padding: 18px; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .c-icon { font-size: 46px; flex-shrink: 0; }
+    .c-meta { font-size: 12px; color: #7dd3fc; font-weight: 800; margin-top: 4px; }
+    .c-desc { font-size: 14px; color: #e2e8f0; margin-top: 4px; }
+    .scroll-hint { text-align: center; color: #93c5fd; font-weight: 700; margin-bottom: 16px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">🌊 Okean Tubiga Sayohat</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="depth-box">
+      <div class="depth-num" id="depthVal">0 m</div>
+      <div class="zone-tag" id="zoneVal">Quyosh nuri tushadigan yuza • Harorat: 22°C</div>
+    </div>
+
+    <div class="scroll-hint">⬇️ Pastga aylantiring (scroll qiling) va okean tubiga sho‘ng‘ing!</div>
+    <div id="oceanList"></div>
+  </div>
+
+  <script>
+    const milestones = [
+      { depth: 2, temp: "22°C", zone: "Quyosh nuri tushadigan yuza", emoji: "🏊‍♂️", title: "Suzuvchi inson", meta: "Chuqurlik: 2 m • Bosim: 1.2 atm", desc: "Odamlarni oddiy nafas bilan sho‘ng‘ish mumkin bo‘lgan ilk qatlam." },
+      { depth: 40, temp: "19°C", zone: "Marjon riflari zonasi", emoji: "🐠", title: "Rang-barang marjon baliqlari", meta: "Chuqurlik: 40 m • Uzunlik: 18 sm", desc: "Issiq va tiniq suvlarda marjon riflari atrofida suzuvchi baliqlar." },
+      { depth: 200, temp: "14°C", zone: "Fotik qatlam oxiri", emoji: "🐬", title: "Delfin (Afalina)", meta: "Chuqurlik: 200 m • Uzunlik: 2.8 m • Vazn: 220 kg", desc: "Aql-zakovatli dengiz sutemizuvchisi, o‘ljasini ultratovush orqali topadi." },
+      { depth: 600, temp: "7°C", zone: "G‘ira-shira (mezopelagial) zona", emoji: "🦑", title: "Katta kalmar", meta: "Chuqurlik: 600 m • Uzunlik: 9 m", desc: "Quyosh nuri deyarli yetib bormaydigan qorong‘i chuqurlik ovchisi." },
+      { depth: 1200, temp: "4°C", zone: "Zulmat (batipelagial) zona", emoji: "🦈", title: "Chuqur suv akulasi", meta: "Chuqurlik: 1 200 m • Uzunlik: 3.4 m", desc: "Past harorat va yuqori bosimga moslashgan sokin yirtqich." },
+      { depth: 3800, temp: "2°C", zone: "Abissal tekislik", emoji: "🐙", title: "Dumbo sakkizoyog‘i", meta: "Chuqurlik: 3 800 m • Uzunlik: 35 sm", desc: "Bosh qismidagi quloqqa o‘xshash suzgichlari tufayli shunday ataladi." },
+      { depth: 6500, temp: "1.5°C", zone: "Gadal zona", emoji: "🐟", title: "Chuqurlik balig‘i (Anglerfish)", meta: "Chuqurlik: 6 500 m • Uzunlik: 45 sm", desc: "Zulmatda o‘ljasini jalb qilish uchun maxsus nur chiqaruvchi o‘simtaga ega." },
+      { depth: 10994, temp: "1°C", zone: "Mariana botig‘i tubi (Challenger chuqurligi)", emoji: "🌊", title: "Okeanning eng chuqur nuqtasi", meta: "Chuqurlik: 10 994 m • Bosim: ~1 086 bar", desc: "Yer yuzidagi eng chuqur nuqta — Everest balandligidan ham chuqurroq!" }
+    ];
+
+    const listEl = document.getElementById("oceanList");
+    listEl.innerHTML = milestones.map(m => `
+      <div class="creature-card" style="margin-bottom: 110px;">
+        <div class="c-icon">${m.emoji}</div>
+        <div>
+          <h2 style="font-size:20px; font-weight:900;">${m.title}</h2>
+          <div class="c-meta">${m.meta} • ${m.temp}</div>
+          <p class="c-desc">${m.desc}</p>
+        </div>
+      </div>
+    `).join("");
+
+    window.addEventListener("scroll", () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      const currentDepth = Math.round(ratio * 10994);
+      document.getElementById("depthVal").textContent = currentDepth.toLocaleString("fr-FR") + " m";
+
+      let active = milestones[0];
+      for (const m of milestones) {
+        if (currentDepth >= m.depth) active = m;
+      }
+      document.getElementById("zoneVal").textContent = `${active.zone} • Harorat: ${active.temp}`;
+    });
+  </script>
+</body>
+</html>

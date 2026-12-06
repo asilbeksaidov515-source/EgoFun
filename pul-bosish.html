@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soniya Sayin Boylik — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .wrap { max-width: 720px; margin: 0 auto; padding: 14px 20px 60px; text-align: center; }
+    .money-box {
+      background: #f0fdf4; border: 2px solid #15803d; border-radius: 18px; padding: 24px; margin-bottom: 18px;
+    }
+    .big-money { font-size: clamp(28px, 6vw, 44px); font-weight: 900; color: #15803d; }
+    .btn-click {
+      padding: 16px 28px; font-size: 18px; font-weight: 900; border-radius: 14px;
+      border: 2px solid #111; background: #22c55e; color: #fff; cursor: pointer; margin: 8px;
+    }
+    .btn-upg {
+      padding: 12px 18px; font-size: 14px; font-weight: 800; border-radius: 12px;
+      border: 2px solid #111; background: #fff; cursor: pointer; margin: 6px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">💵 Soniya Sayin Boylik</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="money-box">
+      <div class="big-money" id="mVal">$0</div>
+      <div id="rateInfo" style="font-weight:800; color:#166534; margin-top:6px;">Bosish: +$1 | Soniya sayin: +$0</div>
+      <button class="btn-click" onclick="tapMoney()">💵 Pul ishlash</button>
+    </div>
+
+    <div>
+      <button class="btn-upg" onclick="buyAuto()">🤖 Avto-daromad (+$5/s) — Narxi: $<span id="autoCost">25</span></button>
+      <button class="btn-upg" onclick="buyPower()">⚡ Bosish kuchi (+$5) — Narxi: $<span id="powCost">50</span></button>
+    </div>
+  </div>
+
+  <script>
+    let cash = 0, perClick = 1, perSec = 0, autoCost = 25, powCost = 50;
+
+    function tapMoney() { cash += perClick; draw(); }
+
+    function buyAuto() {
+      if (cash >= autoCost) { cash -= autoCost; perSec += 5; autoCost = Math.round(autoCost * 1.5); draw(); }
+    }
+
+    function buyPower() {
+      if (cash >= powCost) { cash -= powCost; perClick += 5; powCost = Math.round(powCost * 1.5); draw(); }
+    }
+
+    function draw() {
+      document.getElementById("mVal").textContent = "$" + cash.toLocaleString("fr-FR");
+      document.getElementById("rateInfo").textContent = `Bosish: +$${perClick} | Soniya sayin: +$${perSec}`;
+      document.getElementById("autoCost").textContent = autoCost;
+      document.getElementById("powCost").textContent = powCost;
+    }
+
+    setInterval(() => { if (perSec > 0) { cash += perSec; draw(); } }, 1000);
+    draw();
+  </script>
+</body>
+</html>

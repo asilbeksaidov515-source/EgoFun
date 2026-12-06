@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O‘sha Yili Kim Bor Edi? — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .wrap { max-width: 720px; margin: 0 auto; padding: 14px 20px 60px; }
+    .box { background: #fafaf9; border: 2px solid #1c1917; border-radius: 16px; padding: 22px; }
+    .year-btn { padding: 8px 14px; border-radius: 10px; border: 1.5px solid #1c1917; background: #fff; font-weight: 800; cursor: pointer; margin: 4px; }
+    .year-btn.active { background: #1c1917; color: #fff; }
+    .person-item { background: #fff; border: 1.5px solid #d6d3d1; border-radius: 12px; padding: 12px 16px; margin-top: 10px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">🏛️ O‘sha Yili Kim Bor Edi?</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="box">
+      <h1 style="font-size:22px; font-weight:900;">Tarixiy yilni tanlang:</h1>
+      <div id="yearBtns" style="margin:12px 0;"></div>
+      <div id="yearResults"></div>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      1000: ["Abu Rayhon Beruniy (973–1048)", "Ibn Sino (980–1037)"],
+      1480: ["Alisher Navoiy (1441–1501)", "Leonardo da Vinchi (1452–1519)"],
+      1900: ["Albert Eynshteyn (1879–1955)", "Mariya Kyuri (1867–1934)"],
+      2000: ["XXI asr boshida zamonaviy internet va mobil davr keng yoyilgan yil."]
+    };
+    const years = Object.keys(data);
+    let curYear = years[0];
+
+    function renderYear() {
+      document.getElementById("yearBtns").innerHTML = years.map(y =>
+        `<button class="year-btn ${y === curYear ? 'active' : ''}" onclick="curYear='${y}';renderYear()">${y}-yil</button>`
+      ).join("");
+      document.getElementById("yearResults").innerHTML = data[curYear].map(p =>
+        `<div class="person-item">• ${p}</div>`
+      ).join("");
+    }
+    renderYear();
+  </script>
+</body>
+</html>

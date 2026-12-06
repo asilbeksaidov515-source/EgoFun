@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chiz va Jang Qil! — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .wrap { max-width: 720px; margin: 0 auto; padding: 12px 20px 60px; text-align: center; }
+    canvas {
+      width: 100%; max-width: 660px; height: 320px;
+      border: 2px solid #111; border-radius: 16px; background: #f8fafc;
+      display: block; margin: 0 auto 12px; touch-action: none; cursor: crosshair;
+    }
+    .btn-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn { padding: 10px 16px; border-radius: 10px; border: 2px solid #111; font-weight: 800; cursor: pointer; background: #fff; }
+    .btn-fight { background: #2563eb; color: #fff; border-color: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">⚔️ Chiz va Jang Qil!</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="wrap">
+    <p style="font-weight:700; color:#334155; margin-bottom:10px;">Maydonga o‘z jangchilaringizni chizing (qancha ko‘p chizsangiz, shuncha ko‘p askar chiqadi!), keyin «Jangni boshlash» ni bosing!</p>
+    <canvas id="c" width="660" height="320"></canvas>
+    <div class="btn-row">
+      <button class="btn" onclick="clearDraw()">🧹 Tozalash</button>
+      <button class="btn btn-fight" onclick="startBattle()">⚔️ Jangni boshlash</button>
+    </div>
+    <div id="battleLog" style="margin-top:12px; font-weight:900; font-size:16px;"></div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("c");
+    const ctx = canvas.getContext("2d");
+    let drawing = false;
+    let strokes = [];
+    let currentStroke = [];
+    let battling = false;
+    let blueUnits = [];
+    let redUnits = [];
+
+    function getPos(e) {
+      const r = canvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - r.left) * (canvas.width / r.width),
+        y: (e.clientY - r.top) * (canvas.height / r.height)
+      };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (battling) return;
+      drawing = true;
+      currentStroke = [getPos(e)];
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drawing || battling) return;
+      currentStroke.push(getPos(e));
+      redrawSketch();
+    });
+    window.addEventListener("pointerup", () => {
+      if (!drawing) return;
+      drawing = false;
+      if (currentStroke.length > 2) strokes.push(currentStroke);
+      currentStroke = [];
+    });
+
+    function redrawSketch() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "#2563eb";
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      [...strokes, currentStroke].forEach(st => {
+        if (!st.length) return;
+        ctx.beginPath();
+        ctx.moveTo(st[0].x, st[0].y);
+        st.forEach(pt => ctx.lineTo(pt.x, pt.y));
+        ctx.stroke();
+      });
+    }
+
+    function clearDraw() {
+      battling = false;
+      strokes = [];
+      currentStroke = [];
+      blueUnits = [];
+      redUnits = [];
+      document.getElementById("battleLog").textContent = "";
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function startBattle() {
+      const count = Math.max(4, Math.min(24, strokes.length * 3 + 4));
+      blueUnits = Array.from({ length: count }, (_, i) => ({
+        x: 60 + (i % 4) * 28,
+        y: 50 + ((i * 37) % 220),
+        hp: 100
+      }));
+      redUnits = Array.from({ length: 12 }, (_, i) => ({
+        x: canvas.width - 70 - (i % 4) * 28,
+        y: 50 + ((i * 41) % 220),
+        hp: 100
+      }));
+      battling = true;
+      document.getElementById("battleLog").textContent = `⚔️ Jang boshlandi! Ko‘k: ${blueUnits.length} vs Qizil: ${redUnits.length}`;
+      requestAnimationFrame(battleLoop);
+    }
+
+    function battleLoop() {
+      if (!battling) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      blueUnits.forEach(b => {
+        if (b.hp <= 0) return;
+        const target = redUnits.find(r => r.hp > 0);
+        if (target) {
+          const dx = target.x - b.x;
+          const dy = target.y - b.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          if (dist > 14) {
+            b.x += (dx / dist) * 2.1;
+            b.y += (dy / dist) * 2.1;
+          } else {
+            target.hp -= 4;
+          }
+        }
+        ctx.fillStyle = "#2563eb";
+        ctx.beginPath(); ctx.arc(b.x, b.y, 9, 0, Math.PI * 2); ctx.fill();
+      });
+
+      redUnits.forEach(r => {
+        if (r.hp <= 0) return;
+        const target = blueUnits.find(b => b.hp > 0);
+        if (target) {
+          const dx = target.x - r.x;
+          const dy = target.y - r.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          if (dist > 14) {
+            r.x += (dx / dist) * 1.9;
+            r.y += (dy / dist) * 1.9;
+          } else {
+            target.hp -= 3.2;
+          }
+        }
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath(); ctx.arc(r.x, r.y, 9, 0, Math.PI * 2); ctx.fill();
+      });
+
+      const aliveBlue = blueUnits.filter(u => u.hp > 0).length;
+      const aliveRed = redUnits.filter(u => u.hp > 0).length;
+
+      if (aliveBlue === 0 || aliveRed === 0) {
+        battling = false;
+        document.getElementById("battleLog").textContent = aliveBlue > 0
+          ? `🏆 Sizning ko‘k qo‘shiningiz g‘alaba qozondi! (${aliveBlue} askar tirik qoldi)`
+          : `💀 Raqib (qizil) qo‘shin ustun keldi! Yana ko‘proq chizib ko‘ring.`;
+        return;
+      }
+
+      requestAnimationFrame(battleLoop);
+    }
+  </script>
+</body>
+</html>

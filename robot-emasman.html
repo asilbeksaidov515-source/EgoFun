@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Men Robot Emasman! — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .wrap { max-width: 560px; margin: 20px auto; padding: 0 20px 60px; }
+    .card-box {
+      background: #fff; border: 2px solid #111; border-radius: 16px;
+      padding: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+    .captcha-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px; padding: 14px 16px;
+    }
+    .chk-wrap { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 16px; cursor: pointer; }
+    .chk-box {
+      width: 28px; height: 28px; border: 2px solid #475569; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center; background: #fff; font-size: 18px;
+    }
+    .stage { margin-top: 20px; text-align: center; }
+    .grid-9 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      max-width: 300px; margin: 14px auto;
+    }
+    .tile {
+      height: 86px; border: 2px solid #cbd5e1; border-radius: 10px;
+      font-size: 36px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; background: #f8fafc; user-select: none;
+    }
+    .tile.selected { border-color: #2563eb; background: #dbeafe; }
+    .btn-check {
+      padding: 10px 22px; background: #2563eb; color: #fff; border: none;
+      border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">🤖 Men Robot Emasman!</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="card-box">
+      <div class="captcha-bar">
+        <label class="chk-wrap" onclick="startStep1()">
+          <div class="chk-box" id="mainChk"></div>
+          <span>Men robot emasman</span>
+        </label>
+        <span style="font-size:12px; font-weight:800; color:#64748b;">EGO-CAPTCHA</span>
+      </div>
+
+      <div class="stage" id="stageArea">
+        <p style="color:#64748b; margin-top:12px;">Tekshiruvni boshlash uchun katakchani bosing.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedTiles = new Set();
+    let stepNum = 0;
+
+    function startStep1() {
+      if (stepNum > 0) return;
+      stepNum = 1;
+      document.getElementById("mainChk").textContent = "⏳";
+      const emojis = ["🚗", "🍕", "🚗", "🌳", "🚗", "⚽", "🍕", "🚗", "🌙"];
+      selectedTiles.clear();
+
+      document.getElementById("stageArea").innerHTML = `
+        <p style="font-weight:800; margin-bottom:6px;">1-bosqich: Barcha <strong>🚗 (avtomobil)</strong> kataklarini tanlang:</p>
+        <div class="grid-9">
+          ${emojis.map((em, idx) => `<div class="tile" id="t${idx}" onclick="toggleTile(${idx})">${em}</div>`).join("")}
+        </div>
+        <button class="btn-check" onclick="verifyStep1()">Tasdiqlash</button>
+        <p id="err1" style="color:#dc2626; font-weight:700; margin-top:8px;"></p>
+      `;
+      window._step1Emojis = emojis;
+    }
+
+    function toggleTile(idx) {
+      const el = document.getElementById("t" + idx);
+      if (selectedTiles.has(idx)) {
+        selectedTiles.delete(idx);
+        el.classList.remove("selected");
+      } else {
+        selectedTiles.add(idx);
+        el.classList.add("selected");
+      }
+    }
+
+    function verifyStep1() {
+      const targetIndices = window._step1Emojis
+        .map((e, i) => e === "🚗" ? i : -1)
+        .filter(i => i !== -1);
+
+      const isMatch = targetIndices.length === selectedTiles.size &&
+        targetIndices.every(i => selectedTiles.has(i));
+
+      if (!isMatch) {
+        document.getElementById("err1").textContent = "❌ Xato! Faqat 🚗 belgisi bor kataklarni tanlang.";
+        return;
+      }
+
+      stepNum = 2;
+      document.getElementById("stageArea").innerHTML = `
+        <p style="font-weight:800; margin-bottom:10px;">2-bosqich: Sliderni aynan <strong>77%</strong> ga qo‘ying:</p>
+        <input type="range" id="rng" min="0" max="100" value="20" style="width:80%;" oninput="document.getElementById('rngVal').textContent = this.value + '%'" />
+        <div id="rngVal" style="font-size:24px; font-weight:900; margin:10px 0;">20%</div>
+        <button class="btn-check" onclick="verifyStep2()">Tekshirish</button>
+        <p id="err2" style="color:#dc2626; font-weight:700; margin-top:8px;"></p>
+      `;
+    }
+
+    function verifyStep2() {
+      const v = Number(document.getElementById("rng").value);
+      if (v !== 77) {
+        document.getElementById("err2").textContent = `Hozir ${v}% — aynan 77% bo‘lishi kerak!`;
+        return;
+      }
+      document.getElementById("mainChk").textContent = "✅";
+      document.getElementById("mainChk").style.background = "#dcfce7";
+      document.getElementById("stageArea").innerHTML = `
+        <div style="background:#dcfce7; color:#14532d; padding:18px; border-radius:12px; font-weight:900;">
+          🎉 Tabriklaymiz! Siz 100% haqiqiy insonsiz (robot emassiz)!
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

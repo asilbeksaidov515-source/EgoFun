@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kim Kattaroq? — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .wrap { max-width: 780px; margin: 0 auto; padding: 14px 20px 60px; text-align: center; }
+    .score-pill {
+      display: inline-block; background: #fef9c3; border: 2px solid #111;
+      padding: 8px 18px; border-radius: 99px; font-weight: 900; margin-bottom: 18px;
+    }
+    .vs-arena {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center;
+    }
+    @media (max-width: 600px) { .vs-arena { grid-template-columns: 1fr; } }
+    .choice-card {
+      border: 2px solid #111; border-radius: 16px; padding: 26px 16px;
+      background: #fff; cursor: pointer; transition: transform 0.15s, background 0.15s;
+    }
+    .choice-card:hover { transform: translateY(-4px); background: #fefce8; }
+    .big-em { font-size: 64px; line-height: 1.1; }
+    .c-name { font-size: 20px; font-weight: 900; margin-top: 10px; }
+    .c-unit { font-size: 13px; color: #64748b; font-weight: 700; margin-top: 4px; }
+    .vs-badge { font-weight: 900; font-size: 22px; color: #dc2626; }
+    .feedback { margin-top: 18px; font-size: 16px; font-weight: 800; min-height: 28px; }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">⚖️ Kim Kattaroq?</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="wrap">
+    <h1 style="font-size:28px; font-weight:900; margin-bottom:8px;">Qaysi biri kattaroq / og‘irroq?</h1>
+    <div class="score-pill">Ball: <span id="sc">0</span> | Rekord: <span id="bst">0</span></div>
+
+    <div class="vs-arena" id="arena"></div>
+    <div class="feedback" id="fb"></div>
+  </div>
+
+  <script>
+    const things = [
+      { name: "Uy mushugi", emoji: "🐱", val: 4.5, label: "4.5 kg" },
+      { name: "Qo‘ng‘ir ayiq", emoji: "🐻", val: 350, label: "350 kg" },
+      { name: "Ko‘k kit", emoji: "🐋", val: 150000, label: "150 000 kg" },
+      { name: "Afrika fili", emoji: "🐘", val: 6000, label: "6 000 kg" },
+      { name: "Tovuq tuxumi", emoji: "🥚", val: 0.06, label: "60 g (0.06 kg)" },
+      { name: "Avtobus", emoji: "🚌", val: 12000, label: "12 000 kg" },
+      { name: "Everest cho‘qqisi", emoji: "🏔️", val: 8848860, label: "8 848.86 m" },
+      { name: "Egey / 9 qavatli uy", emoji: "🏢", val: 27000, label: "27 m balandlik" },
+      { name: "Futbol maydoni", emoji: "🏟️", val: 105000, label: "105 m uzunlik" },
+      { name: "Toshbaqa", emoji: "🐢", val: 85, label: "85 kg" }
+    ];
+
+    let score = 0;
+    let best = Number(localStorage.getItem("ego_bigger_best") || 0);
+    let pair = [];
+    let locked = false;
+
+    function nextRound() {
+      locked = false;
+      const a = things[Math.floor(Math.random() * things.length)];
+      let b = things[Math.floor(Math.random() * things.length)];
+      while (b.name === a.name) {
+        b = things[Math.floor(Math.random() * things.length)];
+      }
+      pair = [a, b];
+      document.getElementById("fb").textContent = "";
+
+      document.getElementById("arena").innerHTML = `
+        <div class="choice-card" onclick="pick(0)">
+          <div class="big-em">${a.emoji}</div>
+          <div class="c-name">${a.name}</div>
+          <div class="c-unit">O‘lchovni toping</div>
+        </div>
+        <div class="vs-badge">VS</div>
+        <div class="choice-card" onclick="pick(1)">
+          <div class="big-em">${b.emoji}</div>
+          <div class="c-name">${b.name}</div>
+          <div class="c-unit">O‘lchovni toping</div>
+        </div>
+      `;
+    }
+
+    function pick(idx) {
+      if (locked) return;
+      locked = true;
+      const other = idx === 0 ? 1 : 0;
+      const fb = document.getElementById("fb");
+
+      if (pair[idx].val >= pair[other].val) {
+        score++;
+        if (score > best) {
+          best = score;
+          localStorage.setItem("ego_bigger_best", best);
+        }
+        fb.style.color = "#15803d";
+        fb.textContent = `✅ To‘g‘ri! ${pair[0].name} (${pair[0].label}) vs ${pair[1].name} (${pair[1].label})`;
+      } else {
+        fb.style.color = "#dc2626";
+        fb.textContent = `❌ Noto‘g‘ri! ${pair[0].name} (${pair[0].label}) vs ${pair[1].name} (${pair[1].label})`;
+        score = 0;
+      }
+
+      document.getElementById("sc").textContent = score;
+      document.getElementById("bst").textContent = best;
+      setTimeout(nextRound, 1600);
+    }
+
+    document.getElementById("bst").textContent = best;
+    nextRound();
+  </script>
+</body>
+</html>

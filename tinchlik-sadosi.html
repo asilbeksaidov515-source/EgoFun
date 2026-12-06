@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tinchlik Sadosi — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: #0f172a; color: #fff; }
+    .topbar { background: #fff; color: #111; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 18px 20px 60px; text-align: center; }
+    .sound-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 20px; }
+    @media (max-width: 520px) { .sound-grid { grid-template-columns: 1fr; } }
+    .sound-card {
+      background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 16px; padding: 18px;
+    }
+    .toggle-btn {
+      margin-top: 10px; padding: 8px 16px; border-radius: 10px; border: none;
+      font-weight: 800; cursor: pointer; background: #38bdf8; color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">🎧 Tinchlik Sadosi</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="wrap">
+    <h1 style="font-size:26px; font-weight:900; color:#fb923c;">TINCHLIK SADOSI</h1>
+    <p style="color:#cbd5e1; font-size:14px;">O‘qish va dam olish uchun yumshoq shovqin generatori (alohida audio faylsiz, tezkor)</p>
+
+    <div class="sound-grid">
+      <div class="sound-card">
+        <div style="font-size:32px;">🌧️</div>
+        <div style="font-weight:800; margin-top:6px;">Yomg‘ir shovqini</div>
+        <button class="toggle-btn" onclick="toggleSound('rain', this)">Yoqish</button>
+      </div>
+      <div class="sound-card">
+        <div style="font-size:32px;">🌬️</div>
+        <div style="font-weight:800; margin-top:6px;">Yengil shabada</div>
+        <button class="toggle-btn" onclick="toggleSound('wind', this)">Yoqish</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let audioCtx = null;
+    let activeNode = null;
+    let activeType = null;
+
+    function toggleSound(type, btn) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (activeType === type && activeNode) {
+        activeNode.stop();
+        activeNode = null;
+        activeType = null;
+        btn.textContent = "Yoqish";
+        return;
+      }
+      document.querySelectorAll(".toggle-btn").forEach(b => b.textContent = "Yoqish");
+      if (activeNode) activeNode.stop();
+
+      const bufferSize = 2 * audioCtx.sampleRate;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = Math.random() * 2 - 1;
+      }
+
+      const whiteNoise = audioCtx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+      whiteNoise.loop = true;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = type === "rain" ? 900 : 350;
+
+      const gain = audioCtx.createGain();
+      gain.gain.value = 0.08;
+
+      whiteNoise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      whiteNoise.start(0);
+
+      activeNode = whiteNoise;
+      activeType = type;
+      btn.textContent = "O‘chirish";
+    }
+  </script>
+</body>
+</html>

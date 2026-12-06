@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ilon Maskning Pullarini Sovur! — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 10px 20px 70px; }
+    .balance-bar {
+      position: sticky; top: 8px; z-index: 30;
+      background: linear-gradient(90deg, #16a34a, #15803d);
+      color: #fff; border-radius: 16px; padding: 18px 24px;
+      text-align: center; box-shadow: 0 8px 24px rgba(21,128,61,0.25);
+      margin-bottom: 24px; border: 2px solid #14532d;
+    }
+    .balance-amount { font-size: clamp(28px, 5vw, 46px); font-weight: 900; letter-spacing: -1px; }
+    .balance-sub { font-size: 13px; opacity: 0.9; margin-top: 2px; }
+    .shop-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 30px;
+    }
+    @media (max-width: 820px) { .shop-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .shop-grid { grid-template-columns: 1fr; } }
+    .item-card {
+      border: 2px solid #e2e8f0; border-radius: 14px; padding: 16px;
+      background: #fff; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .item-card:hover { transform: translateY(-2px); border-color: #cbd5e1; }
+    .item-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .item-emoji { font-size: 38px; line-height: 1; }
+    .item-name { font-weight: 800; font-size: 16px; }
+    .item-price { color: #15803d; font-weight: 800; font-size: 14px; }
+    .item-controls { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+    .btn-buy, .btn-sell {
+      padding: 8px 10px; border-radius: 9px; border: none; font-weight: 800; cursor: pointer; font-size: 13px;
+    }
+    .btn-buy { background: #16a34a; color: #fff; }
+    .btn-buy:hover:not(:disabled) { background: #15803d; }
+    .btn-buy:disabled { background: #cbd5e1; cursor: not-allowed; }
+    .btn-sell { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .btn-sell:hover:not(:disabled) { background: #e2e8f0; }
+    .btn-sell:disabled { opacity: 0.45; cursor: not-allowed; }
+    .qty-box { text-align: center; font-weight: 900; font-size: 15px; min-width: 34px; }
+    .receipt {
+      background: #f8fafc; border: 2px solid #111; border-radius: 16px; padding: 20px;
+    }
+    .receipt h2 { font-size: 20px; font-weight: 900; margin-bottom: 12px; }
+    .receipt-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #cbd5e1; font-size: 14px; }
+    .reset-btn {
+      margin-top: 14px; padding: 10px 16px; background: #111; color: #fff;
+      border: none; border-radius: 10px; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">💸 Pullarni Sovur!</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="balance-bar">
+      <div class="balance-amount" id="balanceDisplay">$1 000 000 000 000</div>
+      <div class="balance-sub" id="spentPercent">0.000000% sarflandi • Metrik o‘lchov: kg, m, litr</div>
+    </div>
+
+    <div class="shop-grid" id="shopGrid"></div>
+
+    <div class="receipt">
+      <h2>🧾 Xaridlar hisoboti</h2>
+      <div id="receiptList"><p style="color:#64748b; font-size:14px;">Hali hech narsa xarid qilinmadi.</p></div>
+      <button class="reset-btn" onclick="resetShop()">🔄 Hisobni tiklash</button>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>EGO.FUN</strong> — Yaratuvchi va muallif: <strong>Asilbek Saidov</strong> © 2026</p>
+  </footer>
+
+  <script>
+    const START_MONEY = 1000000000000;
+    let money = START_MONEY;
+
+    const items = [
+      { id: 1, name: "O‘zbek palovi (100 kg qozon)", price: 350, emoji: "🍲", qty: 0 },
+      { id: 2, name: "Yangi smartfon", price: 1200, emoji: "📱", qty: 0 },
+      { id: 3, name: "Elektromobil (SUV)", price: 48000, emoji: "🚗", qty: 0 },
+      { id: 4, name: "Urganchda zamonaviy uy", price: 140000, emoji: "🏡", qty: 0 },
+      { id: 5, name: "Yaxtalar (45 m)", price: 8500000, emoji: "🛥️", qty: 0 },
+      { id: 6, name: "Shaxsiy samolyot", price: 45000000, emoji: "✈️", qty: 0 },
+      { id: 7, name: "Futbol klubi", price: 420000000, emoji: "⚽", qty: 0 },
+      { id: 8, name: "Kosmik raketa uchirish", price: 150000000, emoji: "🚀", qty: 0 },
+      { id: 9, name: "Osmono‘par minora", price: 1800000000, emoji: "🏙️", qty: 0 },
+      { id: 10, name: "Shaxsiy orol", price: 85000000, emoji: "🏝️", qty: 0 },
+      { id: 11, name: "Mona Lisa asari", price: 860000000, emoji: "🖼️", qty: 0 },
+      { id: 12, name: "Sun’iy yo‘ldosh (150 kg)", price: 12000000, emoji: "🛰️", qty: 0 }
+    ];
+
+    function fmtMoney(n) {
+      return "$" + Math.floor(n).toLocaleString("en-US").replace(/,/g, " ");
+    }
+
+    function buy(id) {
+      const it = items.find(x => x.id === id);
+      if (money >= it.price) {
+        money -= it.price;
+        it.qty++;
+        render();
+      }
+    }
+
+    function sell(id) {
+      const it = items.find(x => x.id === id);
+      if (it.qty > 0) {
+        money += it.price;
+        it.qty--;
+        render();
+      }
+    }
+
+    function resetShop() {
+      money = START_MONEY;
+      items.forEach(x => x.qty = 0);
+      render();
+    }
+
+    function render() {
+      document.getElementById("balanceDisplay").textContent = fmtMoney(money);
+      const spent = START_MONEY - money;
+      const pct = ((spent / START_MONEY) * 100).toFixed(6);
+      document.getElementById("spentPercent").textContent = `${pct}% sarflandi • Sarflangan: ${fmtMoney(spent)}`;
+
+      const grid = document.getElementById("shopGrid");
+      grid.innerHTML = items.map(it => `
+        <div class="item-card">
+          <div class="item-top">
+            <div class="item-emoji">${it.emoji}</div>
+            <div>
+              <div class="item-name">${it.name}</div>
+              <div class="item-price">${fmtMoney(it.price)}</div>
+            </div>
+          </div>
+          <div class="item-controls">
+            <button class="btn-sell" onclick="sell(${it.id})" ${it.qty === 0 ? "disabled" : ""}>Sotish</button>
+            <div class="qty-box">${it.qty}</div>
+            <button class="btn-buy" onclick="buy(${it.id})" ${money < it.price ? "disabled" : ""}>Sotib ol</button>
+          </div>
+        </div>
+      `).join("");
+
+      const bought = items.filter(x => x.qty > 0);
+      const rec = document.getElementById("receiptList");
+      if (bought.length === 0) {
+        rec.innerHTML = `<p style="color:#64748b; font-size:14px;">Hali hech narsa xarid qilinmadi.</p>`;
+      } else {
+        rec.innerHTML = bought.map(x => `
+          <div class="receipt-row">
+            <span>${x.emoji} <strong>${x.name}</strong> × ${x.qty}</span>
+            <strong>${fmtMoney(x.price * x.qty)}</strong>
+          </div>
+        `).join("") + `<div class="receipt-row" style="border-bottom:none; margin-top:8px; font-size:16px;">
+          <strong>Jami sarflandi:</strong>
+          <strong style="color:#15803d;">${fmtMoney(spent)}</strong>
+        </div>`;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>

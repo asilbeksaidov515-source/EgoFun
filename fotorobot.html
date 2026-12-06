@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fotorobot Ustasi — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .wrap { max-width: 660px; margin: 0 auto; padding: 14px 20px 60px; text-align: center; }
+    .portrait-card {
+      background: #fef9c3; border: 2px solid #111; border-radius: 18px;
+      padding: 24px; margin-bottom: 18px;
+    }
+    .ctrl-group {
+      display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .opt-btn {
+      padding: 8px 14px; border-radius: 10px; border: 1.5px solid #111;
+      background: #fff; font-weight: 800; cursor: pointer; font-size: 13px;
+    }
+    .opt-btn.active { background: #111; color: #fff; }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:17px;">🕵️ Fotorobot Ustasi</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="portrait-card">
+      <svg id="faceSvg" width="210" height="230" viewBox="0 0 210 230">
+        <ellipse id="faceShape" cx="105" cy="122" rx="58" ry="74" fill="#fed7aa" stroke="#111" stroke-width="3"/>
+        <g id="eyesLayer">
+          <circle cx="82" cy="110" r="6" fill="#111"/><circle cx="128" cy="110" r="6" fill="#111"/>
+        </g>
+        <path id="noseLayer" d="M105 110 L99 132 L109 134" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+        <path id="mouthLayer" d="M84 156 Q105 170 126 156" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>
+        <g id="hairLayer">
+          <path d="M47 105 Q105 32 163 105 Q155 62 105 55 Q55 62 47 105 Z" fill="#1e293b"/>
+        </g>
+      </svg>
+      <div id="descText" style="font-weight:800; font-size:15px; margin-top:8px;">Tavsif: Quvnoq, qora sochli obraz</div>
+    </div>
+
+    <div class="ctrl-group" id="hairBtns"></div>
+    <div class="ctrl-group" id="moodBtns"></div>
+    <div class="ctrl-group">
+      <button class="opt-btn" onclick="randomFace()">🎲 Tasodifiy obraz</button>
+    </div>
+  </div>
+
+  <script>
+    const hairs = [
+      { label: "Qora soch", svg: `<path d="M47 105 Q105 32 163 105 Q155 62 105 55 Q55 62 47 105 Z" fill="#1e293b"/>` },
+      { label: "Jigarrang", svg: `<path d="M47 105 Q105 32 163 105 Q155 62 105 55 Q55 62 47 105 Z" fill="#78350f"/>` },
+      { label: "Shlyapa", svg: `<rect x="42" y="54" width="126" height="12" rx="5" fill="#2563eb" stroke="#111" stroke-width="2.5"/><path d="M65 54 L75 24 L135 24 L145 54 Z" fill="#3b82f6" stroke="#111" stroke-width="2.5"/>` },
+      { label: "Kal / Bosh kiyimsiz", svg: `` }
+    ];
+
+    const moods = [
+      { label: "Tabassum", mouth: `<path d="M84 156 Q105 170 126 156" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>`, eyes: `<circle cx="82" cy="110" r="6" fill="#111"/><circle cx="128" cy="110" r="6" fill="#111"/>` },
+      { label: "Hayrat", mouth: `<ellipse cx="105" cy="160" rx="10" ry="13" fill="#ef4444" stroke="#111" stroke-width="2.5"/>`, eyes: `<circle cx="82" cy="108" r="8" fill="#fff" stroke="#111" stroke-width="2.5"/><circle cx="82" cy="108" r="3" fill="#111"/><circle cx="128" cy="108" r="8" fill="#fff" stroke="#111" stroke-width="2.5"/><circle cx="128" cy="108" r="3" fill="#111"/>` },
+      { label: "Jiddiy", mouth: `<line x1="86" y1="160" x2="124" y2="160" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>`, eyes: `<line x1="72" y1="100" x2="92" y2="106" stroke="#111" stroke-width="3"/><line x1="138" y1="100" x2="118" y2="106" stroke="#111" stroke-width="3"/><circle cx="82" cy="112" r="5" fill="#111"/><circle cx="128" cy="112" r="5" fill="#111"/>` }
+    ];
+
+    let curHair = 0, curMood = 0;
+
+    function renderFace() {
+      document.getElementById("hairLayer").innerHTML = hairs[curHair].svg;
+      document.getElementById("mouthLayer").outerHTML = `<g id="mouthLayer">${moods[curMood].mouth}</g>`;
+      document.getElementById("eyesLayer").innerHTML = moods[curMood].eyes;
+      document.getElementById("descText").textContent = `Tavsif: ${moods[curMood].label}, ${hairs[curHair].label.toLowerCase()}`;
+
+      document.getElementById("hairBtns").innerHTML = hairs.map((h, i) =>
+        `<button class="opt-btn ${i === curHair ? 'active' : ''}" onclick="curHair=${i};renderFace()">${h.label}</button>`
+      ).join("");
+
+      document.getElementById("moodBtns").innerHTML = moods.map((m, i) =>
+        `<button class="opt-btn ${i === curMood ? 'active' : ''}" onclick="curMood=${i};renderFace()">${m.label}</button>`
+      ).join("");
+    }
+
+    function randomFace() {
+      curHair = Math.floor(Math.random() * hairs.length);
+      curMood = Math.floor(Math.random() * moods.length);
+      renderFace();
+    }
+
+    renderFace();
+  </script>
+</body>
+</html>
