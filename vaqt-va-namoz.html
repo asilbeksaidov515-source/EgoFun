@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaqt va Namoz Taqvimlari — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 10px 20px 60px;
+    }
+    .page-header {
+      text-align: center;
+      background: #f8fafc;
+      border: 2px solid #111;
+      border-radius: 16px;
+      padding: 24px 16px;
+      margin-bottom: 24px;
+    }
+    .page-header h1 {
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .city-select {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+    }
+    .city-select select {
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    .section-label {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #059669;
+      margin: 26px 0 12px;
+    }
+    .prog-card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .prog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+    .prog-title {
+      font-weight: 800;
+      font-size: 17px;
+    }
+    .prog-left {
+      font-weight: 700;
+      font-size: 15px;
+      color: #334155;
+      text-align: right;
+    }
+    .bar-bg {
+      width: 100%;
+      height: 22px;
+      background: #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: #22c55e;
+      border-radius: 8px;
+      transition: width 0.4s ease;
+    }
+    .bar-fill.islamic {
+      background: linear-gradient(90deg, #059669, #10b981);
+    }
+    .prayer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (max-width: 600px) {
+      .prayer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .prayer-box {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .prayer-box.active {
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+    .prayer-name { font-size: 12px; color: #64748b; font-weight: 700; }
+    .prayer-time { font-size: 16px; font-weight: 900; color: #0f172a; margin-top: 2px; }
+    .status-note {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <a href="index.html" class="back-btn">← Bosh sahifa</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="page-header">
+      <h1>⏳ Vaqt va Namoz Taqvimlari</h1>
+      <p style="color:#64748b; font-size:15px;">Vaqt o‘tishi, 5 mahal namoz, Ro‘za va Hayitlargacha jonli hisoblagich</p>
+
+      <div class="city-select">
+        <span>📍 Hudud:</span>
+        <select id="citySelect" onchange="loadPrayerTimes()">
+          <option value="Urgench" selected>Urganch (Xorazm)</option>
+          <option value="Tashkent">Toshkent</option>
+          <option value="Samarkand">Samarqand</option>
+          <option value="Bukhara">Buxoro</option>
+          <option value="Namangan">Namangan</option>
+          <option value="Andijan">Andijon</option>
+          <option value="Fergana">Farg‘ona</option>
+          <option value="Qarshi">Qarshi</option>
+          <option value="Nukus">Nukus</option>
+          <option value="Termez">Termiz</option>
+        </select>
+      </div>
+      <div class="status-note" id="apiStatus">Jonli taqvim yuklanmoqda...</div>
+    </div>
+
+    <div class="section-label">🕌 Islomiy vaqtlar va 5 mahal namoz</div>
+
+    <div class="prog-card">
+      <div class="prog-top">
+        <span class="prog-title" id="nextPrayerTitle">🕌 Keyingi namoz vaqti</span>
+        <span class="prog-left" id="nextPrayerLeft">Hisoblanmoqda...</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill islamic" id="nextPrayerBar" style="width: 50%"></div></div>
+      <div class="prayer-grid" id="prayerGrid"></div>
+    </div>
+
+    <div id="islamicList"></div>
+
+    <div class="section-label">⏱️ Umumiy vaqt o‘tishi</div>
+    <div id="timeList"></div>
+  </div>
+
+  <footer>
+    <p><strong>EGO.FUN</strong> — Yaratuvchi va muallif: <strong>Asilbek Saidov</strong> © 2026</p>
+  </footer>
+
+  <script>
+    let todayPrayers = {
+      Bomdod: "05:45",
+      Peshin: "12:35",
+      Asr: "15:50",
+      Shom: "17:45",
+      Xufton: "19:15"
+    };
+
+    async function loadPrayerTimes() {
+      const city = document.getElementById("citySelect").value;
+      const statusEl = document.getElementById("apiStatus");
+      statusEl.textContent = "Yangilanmoqda...";
+
+      try {
+        const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=Uzbekistan&method=3&school=1`);
+        const data = await res.json();
+        if (data && data.data && data.data.timings) {
+          const t = data.data.timings;
+          todayPrayers = {
+            Bomdod: t.Fajr.slice(0, 5),
+            Peshin: t.Dhuhr.slice(0, 5),
+            Asr: t.Asr.slice(0, 5),
+            Shom: t.Maghrib.slice(0, 5),
+            Xufton: t.Isha.slice(0, 5)
+          };
+          statusEl.textContent = `✅ Jonli onlayn taqvim faol (Hijriy: ${data.data.date.hijri.day} ${data.data.date.hijri.month.en} ${data.data.date.hijri.year})`;
+        }
+      } catch (e) {
+        statusEl.textContent = "⚡ Oflayn rejim (taxminiy mahalliy vaqtlar)";
+      }
+      renderPrayerBoxes();
+    }
+
+    function parseTimeToday(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      const d = new Date();
+      d.setHours(h, m, 0, 0);
+      return d;
+    }
+
+    function renderPrayerBoxes(activeName = "") {
+      const grid = document.getElementById("prayerGrid");
+      grid.innerHTML = Object.entries(todayPrayers).map(([name, time]) => `
+        <div class="prayer-box ${name === activeName ? 'active' : ''}">
+          <div class="prayer-name">${name}</div>
+          <div class="prayer-time">${time}</div>
+        </div>
+      `).join("");
+    }
+
+    function formatDuration(ms) {
+      if (ms <= 0) return "Vaqt kirdi!";
+      const sec = Math.floor(ms / 1000);
+      const days = Math.floor(sec / 86400);
+      const hrs = Math.floor((sec % 86400) / 3600);
+      const mins = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+
+      if (days > 0) return `${days} kun ${hrs} soat qoldi`;
+      if (hrs > 0) return `${hrs} soat ${mins} daqiqa qoldi`;
+      if (mins > 0) return `${mins} daqiqa ${s} soniya qoldi`;
+      return `${s} soniya qoldi`;
+    }
+
+    function updateAll() {
+      const now = new Date();
+      const entries = Object.entries(todayPrayers).map(([name, time]) => ({
+        name,
+        date: parseTimeToday(time)
+      }));
+
+      let nextIdx = entries.findIndex(e => e.date > now);
+      let prevDate, nextItem;
+
+      if (nextIdx === -1) {
+        nextItem = { name: "Bomdod (ertaga)", date: new Date(entries[0].date.getTime() + 86400000) };
+        prevDate = entries[entries.length - 1].date;
+        renderPrayerBoxes("Bomdod");
+      } else {
+        nextItem = entries[nextIdx];
+        prevDate = nextIdx === 0
+          ? new Date(entries[entries.length - 1].date.getTime() - 86400000)
+          : entries[nextIdx - 1].date;
+        renderPrayerBoxes(nextItem.name);
+      }
+
+      const prayerTotal = nextItem.date - prevDate;
+      const prayerPassed = now - prevDate;
+      const prayerPct = Math.min(100, Math.max(2, (prayerPassed / prayerTotal) * 100));
+
+      document.getElementById("nextPrayerTitle").textContent = `🕌 Keyingi namoz: ${nextItem.name}`;
+      document.getElementById("nextPrayerLeft").textContent = formatDuration(nextItem.date - now);
+      document.getElementById("nextPrayerBar").style.width = prayerPct.toFixed(1) + "%";
+
+      const dayOfWeek = now.getDay();
+      const nextFriday = new Date(now);
+      const daysToFri = (5 - dayOfWeek + 7) % 7 || 7;
+      nextFriday.setDate(now.getDate() + daysToFri);
+      nextFriday.setHours(12, 30, 0, 0);
+      const friPct = Math.max(5, 100 - ((nextFriday - now) / (7 * 86400000)) * 100);
+
+      const ramadan2027 = new Date("2027-02-08T00:00:00");
+      const ramadanHayit2027 = new Date("2027-03-10T00:00:00");
+      const qurbonHayit2027 = new Date("2027-05-17T00:00:00");
+
+      const islamicCards = [
+        { title: "🌙 Muborak Juma kunigacha", left: formatDuration(nextFriday - now), pct: friPct },
+        { title: "✨ Ramazon oyi (Ro‘za boshlanishi)gacha", left: formatDuration(ramadan2027 - now), pct: Math.max(5, Math.min(98, 100 - ((ramadan2027 - now) / (354 * 86400000)) * 100)) },
+        { title: "🎉 Ramazon Hayitigacha", left: formatDuration(ramadanHayit2027 - now), pct: Math.max(5, Math.min(98, 100 - ((ramadanHayit2027 - now) / (354 * 86400000)) * 100)) },
+        { title: "🐑 Qurbon Hayitigacha", left: formatDuration(qurbonHayit2027 - now), pct: Math.max(5, Math.min(98, 100 - ((qurbonHayit2027 - now) / (354 * 86400000)) * 100)) }
+      ];
+
+      document.getElementById("islamicList").innerHTML = islamicCards.map(c => `
+        <div class="prog-card">
+          <div class="prog-top">
+            <span class="prog-title">${c.title}</span>
+            <span class="prog-left">${c.left}</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill islamic" style="width:${c.pct.toFixed(1)}%"></div></div>
+        </div>
+      `).join("");
+
+      const sec = now.getSeconds() + now.getMilliseconds() / 1000;
+      const min = now.getMinutes() + sec / 60;
+      const hr = now.getHours() + min / 60;
+
+      const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+      const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      const monthPct = ((now - startOfMonth) / (endOfMonth - startOfMonth)) * 100;
+      const daysLeftMonth = Math.ceil((endOfMonth - now) / 86400000);
+
+      const startOfYear = new Date(now.getFullYear(), 0, 1);
+      const endOfYear = new Date(now.getFullYear() + 1, 0, 1);
+      const yearPct = ((now - startOfYear) / (endOfYear - startOfYear)) * 100;
+      const daysLeftYear = Math.ceil((endOfYear - now) / 86400000);
+
+      const timeCards = [
+        { title: "🕒 Keyingi daqiqa", left: `${Math.ceil(60 - sec)} soniya qoldi`, pct: (sec / 60) * 100 },
+        { title: "⏰ Keyingi soat", left: `${Math.ceil(60 - min)} daqiqa qoldi`, pct: (min / 60) * 100 },
+        { title: "🌅 Keyingi kun", left: `${Math.ceil(24 - hr)} soat qoldi`, pct: (hr / 24) * 100 },
+        { title: "📅 Keyingi oy", left: `${daysLeftMonth} kun qoldi`, pct: monthPct },
+        { title: `🎆 ${now.getFullYear() + 1}-yilgacha`, left: `${daysLeftYear} kun qoldi`, pct: yearPct }
+      ];
+
+      document.getElementById("timeList").innerHTML = timeCards.map(c => `
+        <div class="prog-card">
+          <div class="prog-top">
+            <span class="prog-title">${c.title}</span>
+            <span class="prog-left">${c.left}</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${c.pct.toFixed(1)}%"></div></div>
+        </div>
+      `).join("");
+    }
+
+    loadPrayerTimes();
+    updateAll();
+    setInterval(updateAll, 500);
+  </script>
+</body>
+</html>

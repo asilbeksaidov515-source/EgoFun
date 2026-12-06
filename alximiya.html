@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cheksiz Alximiya — EGO.FUN (Asilbek Saidov)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body, html { height: 100%; overflow: hidden; }
+    .game-layout {
+      display: flex;
+      height: calc(100vh - 66px);
+      border-top: 1.5px solid #e2e8f0;
+    }
+    .canvas-area {
+      flex: 1;
+      position: relative;
+      background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+      background-size: 28px 28px;
+      overflow: hidden;
+      user-select: none;
+    }
+    .sidebar {
+      width: 320px;
+      border-left: 1.5px solid #e2e8f0;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (max-width: 720px) {
+      .game-layout { flex-direction: column; }
+      .sidebar { width: 100%; height: 46%; border-left: none; border-top: 1.5px solid #e2e8f0; }
+    }
+    .sidebar-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .sidebar-search {
+      padding: 8px 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .sidebar-search input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+    }
+    .items-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 8px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: grab;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+      transition: transform 0.1s, border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+    .chip:hover {
+      border-color: #111;
+      background: #f8fafc;
+    }
+    .board-item {
+      position: absolute;
+      z-index: 10;
+      touch-action: none;
+    }
+    .board-item.new-discovery {
+      animation: popIn 0.35s ease;
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.5); }
+      70% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .clear-btn {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      padding: 8px 14px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 20;
+    }
+    .hint-box {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255,255,255,0.9);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <a href="index.html" class="brand-mini">EGO.FUN</a>
+    <span style="font-weight:900; font-size:18px;">🧪 Cheksiz Alximiya</span>
+    <a href="index.html" class="back-btn">← Orqaga</a>
+  </nav>
+
+  <div class="game-layout">
+    <div class="canvas-area" id="board">
+      <div class="hint-box">💡 O‘ng tomondagi elementlarni maydonga bosing yoki tortib bir-biriga qo‘shing!</div>
+      <button class="clear-btn" onclick="clearBoard()">🧹 Tozalash</button>
+    </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <span>Kashfiyotlar: <span id="countBadge">4</span> ta</span>
+        <button onclick="resetProgress()" style="border:none; background:none; color:#ef4444; font-weight:700; cursor:pointer; font-size:12px;">Qayta boshlash</button>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="itemSearch" placeholder="Element qidirish..." oninput="renderSidebar()" />
+      </div>
+      <div class="items-list" id="itemsList"></div>
+    </aside>
+  </div>
+
+  <script>
+    const baseItems = [
+      { name: "Suv", emoji: "💧" },
+      { name: "Olov", emoji: "🔥" },
+      { name: "Shamol", emoji: "💨" },
+      { name: "Yer", emoji: "🌍" }
+    ];
+
+    const recipes = {
+      "Olov+Suv": { name: "Bug‘", emoji: "☁️" },
+      "Suv+Yer": { name: "Loy", emoji: "🟤" },
+      "Olov+Yer": { name: "Lava", emoji: "🌋" },
+      "Shamol+Yer": { name: "Chang", emoji: "🌫️" },
+      "Shamol+Suv": { name: "To‘lqin", emoji: "🌊" },
+      "Olov+Shamol": { name: "Tutun", emoji: "💨" },
+      "Suv+Suv": { name: "Ko‘l", emoji: "🏞️" },
+      "Ko‘l+Suv": { name: "Dengiz", emoji: "🌊" },
+      "Dengiz+Suv": { name: "Okean", emoji: "🐋" },
+      "Dengiz+Yer": { name: "Orol", emoji: "🏝️" },
+      "Lava+Suv": { name: "Tosh", emoji: "🪨" },
+      "Shamol+Tosh": { name: "Qum", emoji: "🏖️" },
+      "Olov+Qum": { name: "Shisha", emoji: "🪟" },
+      "Loy+Suv": { name: "Botqoq", emoji: "🐊" },
+      "Loy+Olov": { name: "G‘isht", emoji: "🧱" },
+      "G‘isht+G‘isht": { name: "Devor", emoji: "🧱" },
+      "Devor+Devor": { name: "Uy", emoji: "🏠" },
+      "Uy+Uy": { name: "Shahar", emoji: "🏙️" },
+      "Shahar+Shahar": { name: "Mamlakat", emoji: "🗺️" },
+      "Botqoq+Olov": { name: "Hayot", emoji: "🧬" },
+      "Hayot+Yer": { name: "O‘simlik", emoji: "🌱" },
+      "O‘simlik+Suv": { name: "Daraxt", emoji: "🌳" },
+      "Daraxt+Daraxt": { name: "O‘rmon", emoji: "🌲" },
+      "Hayot+Loy": { name: "Inson", emoji: "🧑" },
+      "Inson+Tosh": { name: "Asbob", emoji: "🔨" },
+      "Asbob+Olov": { name: "Metall", emoji: "⚙️" },
+      "Metall+Shisha": { name: "Smartfon", emoji: "📱" },
+      "Inson+Smartfon": { name: "Dasturchi", emoji: "👨‍💻" },
+      "Dasturchi+Olov": { name: "EGO.FUN", emoji: "🎮" },
+      "Olov+Tosh": { name: "Quyosh", emoji: "☀️" },
+      "Quyosh+Suv": { name: "Kamalak", emoji: "🌈" },
+      "Bug‘+Shamol": { name: "Bulut", emoji: "☁️" },
+      "Bulut+Suv": { name: "Yomg‘ir", emoji: "🌧️" },
+      "Bulut+Olov": { name: "Chaqmoq", emoji: "⚡" },
+      "Chaqmoq+Metall": { name: "Elektr", emoji: "🔌" },
+      "Elektr+Shisha": { name: "Kompyuter", emoji: "💻" },
+      "O‘simlik+Quyosh": { name: "Bug‘doy", emoji: "🌾" },
+      "Bug‘doy+Tosh": { name: "Un", emoji: "🥡" },
+      "Olov+Un": { name: "Non", emoji: "🍞" },
+      "Inson+Non": { name: "O‘zbekiston", emoji: "🇺🇿" },
+      "O‘zbekiston+Olov": { name: "Palov", emoji: "🍲" },
+      "Yer+Yer": { name: "Tog‘", emoji: "🏔️" },
+      "Bulut+Tog‘": { name: "Qor", emoji: "❄️" },
+      "Inson+Qor": { name: "Qorbobo", emoji: "⛄" }
+    };
+
+    let unlocked = JSON.parse(localStorage.getItem("ego_alchemy_uz")) || [...baseItems];
+    const board = document.getElementById("board");
+    let zIndexCounter = 15;
+
+    function save() {
+      localStorage.setItem("ego_alchemy_uz", JSON.stringify(unlocked));
+      document.getElementById("countBadge").textContent = unlocked.length;
+    }
+
+    function renderSidebar() {
+      const q = document.getElementById("itemSearch").value.toLowerCase();
+      const list = document.getElementById("itemsList");
+      list.innerHTML = "";
+      unlocked
+        .filter(it => it.name.toLowerCase().includes(q))
+        .forEach(it => {
+          const el = document.createElement("div");
+          el.className = "chip";
+          el.innerHTML = `<span>${it.emoji}</span><span>${it.name}</span>`;
+          el.onclick = () => spawnOnBoard(it, 80 + Math.random() * 180, 90 + Math.random() * 180);
+          list.appendChild(el);
+        });
+      save();
+    }
+
+    function spawnOnBoard(item, x, y, isNew = false) {
+      const el = document.createElement("div");
+      el.className = "chip board-item" + (isNew ? " new-discovery" : "");
+      el.dataset.name = item.name;
+      el.dataset.emoji = item.emoji;
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      el.style.zIndex = ++zIndexCounter;
+      el.innerHTML = `<span>${item.emoji}</span><span>${item.name}</span>`;
+
+      makeDraggable(el);
+      board.appendChild(el);
+      return el;
+    }
+
+    function makeDraggable(el) {
+      let offsetX = 0, offsetY = 0, dragging = false;
+
+      el.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        el.style.zIndex = ++zIndexCounter;
+        const rect = el.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+        el.setPointerCapture(e.pointerId);
+      });
+
+      el.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const boardRect = board.getBoundingClientRect();
+        el.style.left = (e.clientX - boardRect.left - offsetX) + "px";
+        el.style.top = (e.clientY - boardRect.top - offsetY) + "px";
+      });
+
+      el.addEventListener("pointerup", (e) => {
+        if (!dragging) return;
+        dragging = false;
+        checkMerge(el);
+      });
+    }
+
+    function checkMerge(activeEl) {
+      const r1 = activeEl.getBoundingClientRect();
+      const others = Array.from(board.querySelectorAll(".board-item")).filter(el => el !== activeEl);
+
+      for (const other of others) {
+        const r2 = other.getBoundingClientRect();
+        const overlap = !(r1.right < r2.left || r1.left > r2.right || r1.bottom < r2.top || r1.top > r2.bottom);
+        if (overlap) {
+          const n1 = activeEl.dataset.name;
+          const n2 = other.dataset.name;
+          const key1 = `${n1}+${n2}`;
+          const key2 = `${n2}+${n1}`;
+          const result = recipes[key1] || recipes[key2] || {
+            name: `${n1}-${n2}`,
+            emoji: "✨"
+          };
+
+          const x = parseFloat(other.style.left);
+          const y = parseFloat(other.style.top);
+          activeEl.remove();
+          other.remove();
+
+          const exists = unlocked.some(u => u.name === result.name);
+          if (!exists) {
+            unlocked.push(result);
+            renderSidebar();
+          }
+          spawnOnBoard(result, x, y, !exists);
+          break;
+        }
+      }
+    }
+
+    function clearBoard() {
+      board.querySelectorAll(".board-item").forEach(el => el.remove());
+    }
+
+    function resetProgress() {
+      if (confirm("Barcha kashfiyotlarni o‘chirib, boshidan boshlaysizmi?")) {
+        unlocked = [...baseItems];
+        clearBoard();
+        renderSidebar();
+      }
+    }
+
+    renderSidebar();
+  </script>
+</body>
+</html>
