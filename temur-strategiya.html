@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amir Temur: 1370 — Buyuk Imperiya</title>
+  <link rel="stylesheet" href="temur/style.css">
+</head>
+<body>
+
+  <!-- 1370-yilgacha bo'lgan tarixiy intro -->
+  <div id="introOverlay" class="overlay">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:center;margin-bottom:10px;">
+        <div class="temur-flag"><span></span><span></span><span></span></div>
+      </div>
+      <div id="introYear" class="modal-badge">1336–1360</div>
+      <h1 id="introTitle">Chig‘atoy ulusidagi bo‘linish</h1>
+      <p id="introText"></p>
+      <div class="modal-actions">
+        <button id="continueSaveBtn" class="btn btn-gold hidden">Saqlangan o‘yinni davom ettirish</button>
+        <button id="introNextBtn" class="btn btn-primary">Keyingi →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1405-yil: Gibrid yakun oynasi -->
+  <div id="endingOverlay" class="overlay hidden">
+    <div class="modal-card">
+      <div class="modal-badge">1405-yil · Tarixiy cho‘qqi</div>
+      <h2>Amir Temur davri yakunlandi</h2>
+      <p id="endingStats"></p>
+      <p>O‘yinni shu yerda yakunlaysizmi yoki o‘g‘illari (Shohruh Mirzo va Mirzo Ulug‘bek) bilan Temuriylar sulolasini davom ettirasizmi?</p>
+      <div class="modal-actions">
+        <button id="finishBtn" class="btn btn-gold">Tarixiy yakun</button>
+        <button id="continueDynastyBtn" class="btn btn-primary">Davom ettirish (Shohruh Mirzo)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yuqori panel -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="temur-flag"><span></span><span></span><span></span></div>
+      <div>
+        <div class="brand-title">Amir Temur: Buyuk Imperiya</div>
+        <div class="brand-sub" id="hudYear">1370-yil</div>
+      </div>
+    </div>
+
+    <div class="resources">
+      <div class="res-pill">Oltin: <b id="hudGold">600</b></div>
+      <div class="res-pill">Oziq: <b id="hudFood">500</b></div>
+      <div class="res-pill">Yog‘och: <b id="hudWood">300</b></div>
+      <div class="res-pill">Qo‘shin: <b id="hudArmy">3704</b></div>
+    </div>
+
+    <div class="top-tools">
+      <button id="nextYearBtn" class="btn btn-gold btn-sm">+1 Yil</button>
+      <button id="soundBtn" class="btn btn-sm">Ovoz: Yoqilgan</button>
+      <button id="exportBtn" class="btn btn-sm">Saqlash (JSON)</button>
+      <button id="importBtn" class="btn btn-sm">Yuklash</button>
+      <input id="importFile" type="file" accept=".json" class="hidden">
+      <a href="index.html" class="btn btn-sm" style="text-decoration:none;">← EgoFun</a>
+    </div>
+  </header>
+
+  <!-- Asosiy maydon -->
+  <main class="app-grid">
+    <section class="panel">
+      <div class="panel-head">
+        <h3>Tarixiy Xarita-Globus (1370)</h3>
+        <span style="font-size:11px;color:var(--muted);">Shahar ustiga bosing</span>
+      </div>
+      <div class="map-wrap">
+        <canvas id="worldCanvas" width="840" height="720"></canvas>
+        <div class="map-hint">
+          <span>Feruza + 3 oltin halqa — Temuriylar</span>
+          <span>Oltin chiziq — Taktik reja (T+vaqt)</span>
+        </div>
+      </div>
+      <div id="logBox" class="log-box"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="city">Shahar</button>
+        <button class="tab-btn" data-tab="base">Baza</button>
+        <button class="tab-btn" data-tab="army">Qo‘shin</button>
+        <button class="tab-btn" data-tab="plan">Chizma</button>
+      </div>
+      <div id="tabBody" class="tab-body"></div>
+    </aside>
+  </main>
+
+  <script src="temur/data.js"></script>
+  <script src="temur/audio.js"></script>
+  <script src="temur/save.js"></script>
+  <script src="temur/game.js"></script>
+</body>
+</html>
