@@ -6,16 +6,18 @@
   <title>Amir Temur: 1370 — Buyuk Imperiya | EGO.FUN</title>
   <style>
     :root {
-      --bg: #0c1218;
-      --panel: #131c26;
-      --panel-2: #1a2634;
-      --border: #2c3e52;
+      --bg: #0b0e12;
+      --panel: #121820;
+      --panel-2: #19222d;
+      --border: #2f3e4f;
       --gold: #e6b84d;
+      --gold-deep: #9c7422;
       --cyan: #1e9db8;
       --cyan-light: #7de2f5;
-      --text: #eef3f7;
-      --muted: #93a7bc;
+      --text: #f0f4f7;
+      --muted: #93a6b8;
       --danger: #d94a4a;
+      --success: #34b375;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -31,9 +33,10 @@
       overflow: hidden;
     }
 
+    /* TOP BAR */
     .topbar {
-      background: linear-gradient(180deg, #162230 0%, #0f1720 100%);
-      border-bottom: 1.5px solid var(--border);
+      background: linear-gradient(180deg, #1b222b 0%, #10151c 100%);
+      border-bottom: 1.5px solid var(--gold-deep);
       padding: 8px 14px;
       display: flex;
       align-items: center;
@@ -41,37 +44,30 @@
       gap: 10px;
       flex-wrap: wrap;
       z-index: 20;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.45);
     }
 
     .brand { display: flex; align-items: center; gap: 10px; }
-
     .flag-badge {
-      width: 40px;
-      height: 26px;
-      background: var(--cyan);
+      width: 40px; height: 26px;
+      background: linear-gradient(135deg, #22b2cf, #127187);
       border: 1.5px solid var(--gold);
       border-radius: 4px;
       position: relative;
       flex-shrink: 0;
-      box-shadow: 0 0 10px rgba(30, 157, 184, 0.35);
+      box-shadow: 0 0 12px rgba(30, 157, 184, 0.4);
     }
-    .flag-badge span {
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      background: var(--gold);
-      border-radius: 50%;
-    }
+    .flag-badge span { position: absolute; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
     .flag-badge .c1 { top: 4px; left: 16px; }
     .flag-badge .c2 { top: 13px; left: 10px; }
     .flag-badge .c3 { top: 13px; left: 22px; }
 
-    .brand-title { font-size: 16px; font-weight: 800; color: var(--gold); }
+    .brand-title { font-size: 16px; font-weight: 800; color: var(--gold); letter-spacing: 0.3px; }
     .brand-sub { font-size: 11px; color: var(--muted); }
 
     .resources { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .res-pill {
-      background: rgba(11, 16, 21, 0.78);
+      background: rgba(9, 12, 16, 0.85);
       border: 1px solid var(--border);
       padding: 5px 10px;
       border-radius: 999px;
@@ -81,7 +77,7 @@
       align-items: center;
       gap: 5px;
     }
-    .res-pill.gold { color: #ffd66b; border-color: rgba(230, 184, 77, 0.4); }
+    .res-pill.gold { color: #ffd66b; border-color: rgba(230, 184, 77, 0.45); }
     .res-pill.food { color: #7ae582; }
     .res-pill.wood { color: #d8a46f; }
     .res-pill.army { color: var(--cyan-light); }
@@ -97,35 +93,41 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.1s, background 0.15s;
+      transition: transform 0.1s, background 0.15s, border-color 0.15s;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
     .btn:active { transform: scale(0.96); }
-    .btn:hover { background: #233346; }
+    .btn:hover { background: #243242; border-color: #4f6b88; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-gold {
-      background: linear-gradient(180deg, #e6b84d 0%, #c49229 100%);
-      color: #111;
+      background: linear-gradient(180deg, #e6b84d 0%, #bd8c24 100%);
+      color: #141008;
       border-color: #f4d27a;
     }
     .btn-cyan {
-      background: linear-gradient(180deg, #1e9db8 0%, #14768c 100%);
+      background: linear-gradient(180deg, #1e9db8 0%, #126d82 100%);
       color: #fff;
       border-color: #5ccbe3;
     }
     .btn-danger {
-      background: linear-gradient(180deg, #d94a4a 0%, #a82e2e 100%);
+      background: linear-gradient(180deg, #d94a4a 0%, #9e2828 100%);
       color: #fff;
       border-color: #f07d7d;
     }
+    .btn-purple {
+      background: linear-gradient(180deg, #7d52b8 0%, #563287 100%);
+      color: #fff;
+      border-color: #b48ce8;
+    }
 
+    /* WORKSPACE */
     .workspace {
       flex: 1;
       display: grid;
-      grid-template-columns: 1fr 330px;
+      grid-template-columns: 1fr 355px;
       min-height: 0;
     }
 
@@ -133,8 +135,8 @@
       display: flex;
       flex-direction: column;
       min-height: 0;
-      background: #c8b08a;
-      border-right: 1px solid var(--border);
+      background: #14100c;
+      border-right: 1.5px solid var(--gold-deep);
       position: relative;
     }
 
@@ -142,14 +144,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 12px;
-      background: #101822;
+      padding: 7px 12px;
+      background: #12171e;
       border-bottom: 1px solid var(--border);
       gap: 8px;
+      z-index: 5;
     }
     .tabs-left { display: flex; gap: 6px; }
     .tab-btn {
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 8px;
       border: 1px solid transparent;
       background: transparent;
@@ -166,8 +169,7 @@
 
     .map-controls { display: flex; align-items: center; gap: 4px; }
     .icon-btn {
-      width: 28px;
-      height: 28px;
+      width: 28px; height: 28px;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--panel-2);
@@ -182,19 +184,38 @@
     .canvas-area { flex: 1; position: relative; overflow: hidden; touch-action: none; }
     canvas { display: block; width: 100%; height: 100%; }
 
-    .stage-hint {
+    /* BOTTOM ORNATE ARMY TRAY */
+    .army-tray {
       position: absolute;
       bottom: 10px;
-      left: 12px;
-      background: rgba(15, 23, 32, 0.84);
-      border: 1px solid rgba(255,255,255,0.12);
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 11px;
-      color: #e6eef5;
-      pointer-events: none;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(28, 22, 16, 0.92), rgba(14, 12, 10, 0.96));
+      border: 1.5px solid var(--gold-deep);
+      border-radius: 12px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.65);
+      z-index: 6;
+      max-width: 96%;
+      overflow-x: auto;
     }
+    .tray-card {
+      min-width: 68px;
+      background: linear-gradient(180deg, #2b241c, #181410);
+      border: 1px solid #6e552c;
+      border-radius: 8px;
+      padding: 4px 6px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .tray-card .t-ico { font-size: 20px; line-height: 1.2; }
+    .tray-card .t-cnt { font-size: 11px; font-weight: 800; color: #ffd66b; }
+    .tray-card .t-lbl { font-size: 9px; color: #c4b59d; white-space: nowrap; }
 
+    /* RIGHT SIDEBAR */
     .sidebar {
       background: var(--panel);
       display: flex;
@@ -202,48 +223,42 @@
       min-height: 0;
       overflow-y: auto;
       padding: 12px;
-      gap: 12px;
+      gap: 11px;
     }
 
     .card {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px;
     }
 
-    .city-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .city-name { font-size: 18px; font-weight: 800; color: var(--gold); }
+    .city-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+    .city-name { font-size: 17px; font-weight: 800; color: var(--gold); }
     .faction-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid currentColor;
-      white-space: nowrap;
+      font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px;
+      border: 1px solid currentColor; white-space: nowrap;
     }
 
-    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 9px; }
     .stat-box {
-      background: rgba(10, 15, 22, 0.55);
+      background: rgba(10, 14, 19, 0.6);
       border: 1px solid rgba(255,255,255,0.06);
       border-radius: 8px;
-      padding: 7px 9px;
+      padding: 6px 8px;
     }
-    .stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+    .stat-label { font-size: 9.5px; color: var(--muted); text-transform: uppercase; }
     .stat-val { font-size: 13px; font-weight: 800; margin-top: 2px; }
 
-    .action-stack { display: flex; flex-direction: column; gap: 7px; }
-    .action-stack .btn { width: 100%; justify-content: center; padding: 9px 12px; font-size: 13px; }
+    .action-stack { display: flex; flex-direction: column; gap: 6px; }
+    .action-stack .btn { width: 100%; justify-content: center; padding: 9px 12px; font-size: 12.5px; }
+
+    .quick-res-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; margin-top: 6px; }
+    .quick-res-grid .btn { padding: 6px 4px; font-size: 10.5px; justify-content: center; flex-direction: column; gap: 2px; }
 
     .section-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--cyan-light);
       text-transform: uppercase;
@@ -256,18 +271,21 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px;
+      padding: 7px 8px;
       border-radius: 9px;
-      background: rgba(10, 15, 22, 0.5);
-      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(10, 14, 19, 0.55);
+      border: 1px solid rgba(255,255,255,0.07);
       margin-bottom: 6px;
     }
-    .item-info { display: flex; flex-direction: column; gap: 2px; }
-    .item-name { font-size: 13px; font-weight: 700; }
-    .item-meta { font-size: 11px; color: var(--muted); }
+    .unit-row { padding: 8px; }
+    .item-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .item-name { font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+    .item-meta { font-size: 10.5px; color: var(--muted); }
+    .mini-stats { display: flex; gap: 6px; margin-top: 2px; font-size: 9.5px; color: #c8d6e5; }
+    .mini-stats span b { color: var(--gold); }
 
     .log-box {
-      max-height: 125px;
+      max-height: 115px;
       overflow-y: auto;
       font-size: 11.5px;
       line-height: 1.45;
@@ -279,31 +297,77 @@
     .log-item { padding-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,0.05); }
     .log-item b { color: var(--gold); }
 
+    /* MODAL (Elchi / Qo'shin birlashtirish) */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(5, 8, 12, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 420px;
+      background: #141c26;
+      border: 1.5px solid var(--gold-deep);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.75);
+      display: flex; flex-direction: column; gap: 11px;
+      max-height: 88vh; overflow-y: auto;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; }
+    .modal-title { font-size: 16px; font-weight: 800; color: var(--gold); }
+    .rally-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+    .rally-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px;
+      background: rgba(9, 13, 18, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .rally-item input { width: 16px; height: 16px; accent-color: var(--gold); margin-right: 8px; }
+    .rally-summary {
+      background: rgba(30, 157, 184, 0.14);
+      border: 1px solid rgba(30, 157, 184, 0.4);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      display: flex; justify-content: space-between;
+    }
+    .diplo-btn {
+      width: 100%; justify-content: space-between; padding: 10px 12px;
+      background: rgba(12, 18, 25, 0.8); border: 1px solid var(--border);
+    }
+    .diplo-btn small { color: var(--muted); font-weight: 600; }
+
     @media (max-width: 900px) {
-      .workspace {
-        grid-template-columns: 1fr;
-        grid-template-rows: 52vh 1fr;
-      }
-      .stage-wrap { border-right: none; border-bottom: 1.5px solid var(--border); }
+      .workspace { grid-template-columns: 1fr; grid-template-rows: 52vh 1fr; }
+      .stage-wrap { border-right: none; border-bottom: 1.5px solid var(--gold-deep); }
       .brand-sub { display: none; }
+      .tray-card { min-width: 58px; padding: 3px 4px; }
     }
   </style>
 </head>
 <body>
 
+  <!-- TOP BAR -->
   <header class="topbar">
     <div class="brand">
       <div class="flag-badge"><span class="c1"></span><span class="c2"></span><span class="c3"></span></div>
       <div>
         <div class="brand-title">Amir Temur: 1370</div>
-        <div class="brand-sub" id="yearLabel">1370-yil • Movarounnahr</div>
+        <div class="brand-sub" id="yearLabel">1370-yil • Buyuk Saltanat</div>
       </div>
     </div>
 
     <div class="resources">
-      <div class="res-pill gold">💰 <span id="resGold">600</span></div>
-      <div class="res-pill food">🌾 <span id="resFood">900</span></div>
-      <div class="res-pill wood">🪵 <span id="resWood">350</span></div>
+      <div class="res-pill gold">💰 <span id="resGold">800</span></div>
+      <div class="res-pill food">🌾 <span id="resFood">1200</span></div>
+      <div class="res-pill wood">🪵 <span id="resWood">450</span></div>
       <div class="res-pill army">⚔️ <span id="resArmy">0</span></div>
     </div>
 
@@ -315,37 +379,52 @@
   </header>
 
   <main class="workspace">
+    <!-- LEFT: ORNATE MAP / BASE / BATTLEFIELD -->
     <section class="stage-wrap">
       <div class="view-tabs">
         <div class="tabs-left">
-          <button class="tab-btn active" id="tabMap" onclick="switchView('map')">🗺️ Xarita</button>
+          <button class="tab-btn active" id="tabMap" onclick="switchView('map')">🗺️ Strategik Xarita</button>
           <button class="tab-btn" id="tabBase" onclick="switchView('base')">🏰 Jonli Baza</button>
           <button class="tab-btn" id="tabBattle" onclick="switchView('battle')">⚔️ Jang Maydoni</button>
         </div>
         <div class="map-controls" id="mapControls">
-          <button class="icon-btn" onclick="zoomMap(1.2)" title="Yaqinlashtirish">+</button>
-          <button class="icon-btn" onclick="zoomMap(0.83)" title="Uzoqlashtirish">−</button>
+          <button class="icon-btn" onclick="zoomMap(1.18)" title="Yaqinlashtirish">+</button>
+          <button class="icon-btn" onclick="zoomMap(0.84)" title="Uzoqlashtirish">−</button>
           <button class="icon-btn" onclick="resetMapView()" title="Markaz">⟲</button>
         </div>
       </div>
 
       <div class="canvas-area">
         <canvas id="stageCanvas"></canvas>
-        <div class="stage-hint" id="stageHint">Xaritani suring • + / − bilan yaqinlashtiring • Shahar ustiga bosing</div>
+        <div class="army-tray" id="armyTray"></div>
       </div>
     </section>
 
+    <!-- RIGHT: CONTROLS -->
     <aside class="sidebar">
       <div class="card" id="cityCard"></div>
+
+      <!-- TEZKOR RESURS TO'PLASH (Tugaganda oshirish uchun) -->
+      <div class="card">
+        <div class="section-title">Resurs to‘plash (Tezkor xazina)</div>
+        <div style="font-size:10.5px; color:var(--muted); margin-bottom:6px;">
+          Har yili <b>+1 Yil</b> bosganda avtomatik daromad keladi. Resurs tugasa, bu yerda qo‘shimcha yig‘ing:
+        </div>
+        <div class="quick-res-grid">
+          <button class="btn btn-gold" onclick="gatherResource('gold')"><span>💰 +65</span><span style="font-size:9px;opacity:.85">Soliq</span></button>
+          <button class="btn" style="border-color:#34b375;color:#7ae582" onclick="gatherResource('food')"><span>🌾 +90</span><span style="font-size:9px;opacity:.85">Hosil</span></button>
+          <button class="btn" style="border-color:#b8844c;color:#e0b27e" onclick="gatherResource('wood')"><span>🪵 +55</span><span style="font-size:9px;opacity:.85">Yog‘och</span></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Qo‘shin turlari (6 xil)</div>
+        <div id="unitsList"></div>
+      </div>
 
       <div class="card">
         <div class="section-title">Qurilish (Jonli Baza)</div>
         <div id="buildingsList"></div>
-      </div>
-
-      <div class="card">
-        <div class="section-title">Qo‘shin yollash</div>
-        <div id="unitsList"></div>
       </div>
 
       <div class="card">
@@ -355,13 +434,55 @@
     </aside>
   </main>
 
+  <!-- MODAL: QO'SHINNI BIRLASHTIRIB HUJUM QILISH -->
+  <div class="modal-backdrop" id="rallyModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="rallyTitle">⚔️ Hujumga qo‘shin yig‘ish</div>
+        <button class="icon-btn" onclick="closeModals()">✕</button>
+      </div>
+      <div style="font-size:12px; color:var(--muted);">
+        1 ta shahar kuchi yetmasa, bir nechta shaharingizdagi askarlarni <b>1 ta qo‘shinga</b> birlashtirib hujum qiling:
+      </div>
+      <div class="rally-list" id="rallyList"></div>
+      <div class="rally-summary">
+        <span>Birlashtirilgan kuch: <b id="rallyMine" style="color:var(--cyan-light)">0</b></span>
+        <span>Dushman: <b id="rallyEnemy" style="color:#ff8f8f">???</b></span>
+      </div>
+      <button class="btn btn-danger" style="width:100%; justify-content:center; padding:10px; font-size:13px;" onclick="confirmRallyAttack()">
+        ⚔️ Birlashtirilgan hujumni boshlash!
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: ELCHI (DIPLOMATIYA) -->
+  <div class="modal-backdrop" id="diploModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="diploTitle">📜 Elchi yuborish</div>
+        <button class="icon-btn" onclick="closeModals()">✕</button>
+      </div>
+      <div id="diploStatus" style="font-size:12px; color:#c8d6e5; background:rgba(10,14,19,0.65); padding:8px 10px; border-radius:8px; border:1px solid var(--border);"></div>
+      <div class="action-stack">
+        <button class="btn diplo-btn" onclick="sendEnvoy('trade')">
+          <span>🤝 Savdo shartnomasi</span><small>80 oltin • +45 oltin/yil</small>
+        </button>
+        <button class="btn diplo-btn" onclick="sendEnvoy('peace')">
+          <span>🕊️ Sulh tuzish (Tinchlik)</span><small>60 oltin • Urushni to‘xtatish</small>
+        </button>
+        <button class="btn diplo-btn" onclick="sendEnvoy('demand')">
+          <span>👑 Taslim bo‘lishni talab qilish</span><small>Kuch 1.4x katta bo‘lsa</small>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
-    // 1. OVOZ TIZIMI (Faqat SFX — nutq/qiz bola ovozi yo'q)
+    // 1. OVOZ TIZIMI
     // =========================================================================
     const SFX = (() => {
-      let ctx = null;
-      let enabled = true;
+      let ctx = null, enabled = true;
       function ensure() {
         if (!enabled) return null;
         if (!ctx) {
@@ -397,136 +518,132 @@
         s.start(now);
       }
       return {
-        isEnabled: () => enabled,
         toggle() { enabled = !enabled; if (enabled) this.click(); return enabled; },
-        click: () => tone(520, 0.06, 'triangle', 0.06, 0, 640),
-        build: () => {
-          tone(170, 0.11, 'square', 0.06, 0, 110);
-          noise(0.09, 0.05, 650, 0.05);
-          tone(290, 0.13, 'triangle', 0.07, 0.12, 350);
-        },
-        sword: () => { noise(0.12, 0.08, 2500, 0); tone(1150, 0.08, 'sawtooth', 0.035, 0, 420); },
-        arrow: () => { noise(0.08, 0.045, 1900, 0); tone(700, 0.06, 'sine', 0.03, 0, 250); },
+        click: () => tone(520, 0.06, 'triangle', 0.055, 0, 640),
+        coin: () => { tone(880, 0.08, 'sine', 0.06, 0); tone(1320, 0.14, 'sine', 0.06, 0.06); },
+        build: () => { tone(170, 0.11, 'square', 0.06, 0, 110); noise(0.09, 0.05, 650, 0.05); tone(290, 0.13, 'triangle', 0.07, 0.12, 350); },
+        sword: () => { noise(0.11, 0.07, 2500, 0); tone(1100, 0.08, 'sawtooth', 0.03, 0, 400); },
+        arrow: () => { noise(0.08, 0.04, 1950, 0); tone(720, 0.06, 'sine', 0.025, 0, 260); },
         hooves: () => { for (let i = 0; i < 3; i++) noise(0.05, 0.045, 320 + (i % 2) * 80, i * 0.1); },
-        siege: () => { tone(90, 0.32, 'sawtooth', 0.11, 0, 40); noise(0.3, 0.12, 260, 0.02); },
-        victory: () => {
-          tone(261.6, 0.22, 'sawtooth', 0.06, 0);
-          tone(329.6, 0.22, 'sawtooth', 0.06, 0.16);
-          tone(392.0, 0.28, 'sawtooth', 0.07, 0.32);
-          tone(523.3, 0.55, 'sawtooth', 0.08, 0.5);
-        },
-        defeat: () => {
-          tone(293.7, 0.32, 'triangle', 0.07, 0, 240);
-          tone(220.0, 0.5, 'triangle', 0.07, 0.25, 165);
-        }
+        elephant: () => { tone(210, 0.35, 'sawtooth', 0.08, 0, 95); noise(0.25, 0.07, 380, 0.04); },
+        siege: () => { tone(88, 0.34, 'sawtooth', 0.11, 0, 38); noise(0.32, 0.12, 240, 0.02); },
+        victory: () => { tone(261.6, 0.22, 'sawtooth', 0.06, 0); tone(329.6, 0.22, 'sawtooth', 0.06, 0.16); tone(392.0, 0.28, 'sawtooth', 0.07, 0.32); tone(523.3, 0.55, 'sawtooth', 0.08, 0.5); },
+        defeat: () => { tone(293.7, 0.32, 'triangle', 0.07, 0, 240); tone(220.0, 0.5, 'triangle', 0.07, 0.25, 165); }
       };
     })();
 
     // =========================================================================
-    // 2. O'YIN HOLATI (Dastlabki pul va resurslar oshirilgan: v3)
+    // 2. 6 XIL ASKAR TURLARI VA HOLAT
     // =========================================================================
+    const UNIT_DEFS = [
+      { key: "h_arc", name: "Yengil otliq kamonchi", short: "Otliq kamon", icon: "🏹", costG: 50, costF: 45, batch: 15, hp: 38, atk: 8, def: 4, spd: 2.1, rng: 165 },
+      { key: "h_cav", name: "Og‘ir otliq nayzador", short: "Og‘ir otliq", icon: "🐎", costG: 75, costF: 60, batch: 12, hp: 58, atk: 12, def: 9, spd: 1.75, rng: 26 },
+      { key: "i_arc", name: "Piyoda kamonchi", short: "Kamonchi", icon: "🎯", costG: 30, costF: 30, batch: 25, hp: 28, atk: 7, def: 3, spd: 1.0, rng: 150 },
+      { key: "i_spe", name: "Og‘ir piyoda nayzador", short: "Nayzador", icon: "🛡️", costG: 35, costF: 35, batch: 25, hp: 48, atk: 8, def: 10, spd: 1.1, rng: 24 },
+      { key: "eleph", name: "Jangovar fil", short: "Jangovar fil", icon: "🐘", costG: 180, costF: 120, batch: 2, hp: 165, atk: 24, def: 14, spd: 0.72, rng: 34 },
+      { key: "treb",  name: "Manjaniq / Qamal", short: "Manjaniq", icon: "💣", costG: 140, costF: 60, batch: 2, hp: 90, atk: 28, def: 6, spd: 0.4, rng: 275 }
+    ];
+
     const FACTIONS = {
-      temur: { name: "Amir Temur", color: "#15849c" },
-      husayn: { name: "Amir Husayn", color: "#c2821d" },
-      mogul: { name: "Mo‘g‘uliston", color: "#7249ab" },
-      xorazm: { name: "Xorazm", color: "#c45f23" },
-      oltin: { name: "Oltin O‘rda", color: "#b83232" },
-      jaloyir: { name: "Jaloyiriylar", color: "#2d6da3" },
-      karta: { name: "Kartlar (Hirot)", color: "#2d8553" }
+      temur:   { name: "Amir Temur", color: "#158aa6", glow: "rgba(38, 198, 232, 0.55)" },
+      husayn:  { name: "Amir Husayn", color: "#c9861a", glow: "rgba(235, 174, 52, 0.5)" },
+      mogul:   { name: "Mo‘g‘uliston", color: "#784fb3", glow: "rgba(156, 108, 224, 0.5)" },
+      xorazm:  { name: "Xorazm", color: "#cc6323", glow: "rgba(227, 128, 66, 0.5)" },
+      oltin:   { name: "Oltin O‘rda", color: "#bf3434", glow: "rgba(224, 82, 82, 0.5)" },
+      jaloyir: { name: "Jaloyiriylar", color: "#3273ab", glow: "rgba(82, 152, 214, 0.5)" },
+      karta:   { name: "Kartlar (Hirot)", color: "#2d8a56", glow: "rgba(72, 191, 123, 0.5)" }
     };
 
     function defaultState() {
       return {
         year: 1370,
-        gold: 600,
-        food: 900,
-        wood: 350,
+        gold: 800,
+        food: 1200,
+        wood: 450,
         selectedCityId: "samarqand",
         view: "map",
+        diplomacy: {}, // faction -> { peace: bool, trade: bool }
         cities: [
-          { id: "samarqand", name: "Samarqand", x: 560, y: 390, owner: "temur", terrain: "Voha", incomeG: 110, incomeF: 120, wall: 2, garrison: { inf: 140, arc: 90, cav: 70, cat: 1 }, buildings: { qala: 1, otxona: 1, kazarma: 1, ferma: 1 }, scouted: true },
-          { id: "buxoro", name: "Buxoro", x: 425, y: 375, owner: "temur", terrain: "Voha", incomeG: 90, incomeF: 100, wall: 1, garrison: { inf: 80, arc: 55, cav: 35, cat: 0 }, buildings: { qala: 1, otxona: 0, kazarma: 1, ferma: 1 }, scouted: true },
-          { id: "kesh", name: "Kesh", x: 585, y: 465, owner: "temur", terrain: "Tog‘ oldi", incomeG: 70, incomeF: 85, wall: 1, garrison: { inf: 65, arc: 40, cav: 30, cat: 0 }, buildings: { qala: 0, otxona: 1, kazarma: 0, ferma: 1 }, scouted: true },
-          { id: "nasaf", name: "Nasaf", x: 505, y: 485, owner: "temur", terrain: "Cho‘l", incomeG: 55, incomeF: 65, wall: 0, garrison: { inf: 45, arc: 25, cav: 20, cat: 0 }, buildings: { qala: 0, otxona: 0, kazarma: 0, ferma: 1 }, scouted: true },
-          { id: "termiz", name: "Termiz", x: 575, y: 555, owner: "husayn", terrain: "Daryo bo‘yi", incomeG: 75, incomeF: 85, wall: 1, garrison: { inf: 80, arc: 45, cav: 40, cat: 0 }, buildings: {}, scouted: false },
-          { id: "balx", name: "Balx", x: 605, y: 635, owner: "husayn", terrain: "Tog‘ oldi", incomeG: 95, incomeF: 95, wall: 2, garrison: { inf: 130, arc: 70, cav: 55, cat: 1 }, buildings: {}, scouted: false },
-          { id: "hirot", name: "Hirot", x: 420, y: 620, owner: "karta", terrain: "Voha", incomeG: 90, incomeF: 100, wall: 2, garrison: { inf: 110, arc: 65, cav: 45, cat: 0 }, buildings: {}, scouted: false },
-          { id: "sheroz", name: "Sheroz", x: 255, y: 700, owner: "husayn", terrain: "Tog‘lik", incomeG: 80, incomeF: 70, wall: 1, garrison: { inf: 90, arc: 50, cav: 30, cat: 0 }, buildings: {}, scouted: false },
-          { id: "urganch", name: "Urganch", x: 295, y: 265, owner: "xorazm", terrain: "Voha", incomeG: 95, incomeF: 95, wall: 2, garrison: { inf: 120, arc: 60, cav: 55, cat: 1 }, buildings: {}, scouted: false },
-          { id: "xiva", name: "Xiva", x: 250, y: 345, owner: "xorazm", terrain: "Cho‘l", incomeG: 60, incomeF: 65, wall: 1, garrison: { inf: 65, arc: 35, cav: 30, cat: 0 }, buildings: {}, scouted: false },
-          { id: "shosh", name: "Shosh (Toshkent)", x: 685, y: 295, owner: "mogul", terrain: "Voha", incomeG: 75, incomeF: 90, wall: 1, garrison: { inf: 95, arc: 55, cav: 45, cat: 0 }, buildings: {}, scouted: false },
-          { id: "xoqand", name: "Xo‘qand", x: 785, y: 355, owner: "mogul", terrain: "Voha", incomeG: 70, incomeF: 90, wall: 1, garrison: { inf: 80, arc: 45, cav: 35, cat: 0 }, buildings: {}, scouted: false },
-          { id: "andijon", name: "Andijon", x: 890, y: 330, owner: "mogul", terrain: "Tog‘ oldi", incomeG: 65, incomeF: 80, wall: 1, garrison: { inf: 75, arc: 40, cav: 35, cat: 0 }, buildings: {}, scouted: false },
-          { id: "olmaliq", name: "Olmaliq", x: 840, y: 215, owner: "mogul", terrain: "Dasht", incomeG: 80, incomeF: 85, wall: 2, garrison: { inf: 125, arc: 70, cav: 70, cat: 1 }, buildings: {}, scouted: false },
-          { id: "saroy", name: "Saroy-Berka", x: 180, y: 125, owner: "oltin", terrain: "Dasht", incomeG: 120, incomeF: 100, wall: 2, garrison: { inf: 170, arc: 90, cav: 110, cat: 1 }, buildings: {}, scouted: false },
-          { id: "tabriz", name: "Tabriz", x: 135, y: 455, owner: "jaloyir", terrain: "Tog‘lik", incomeG: 105, incomeF: 85, wall: 2, garrison: { inf: 130, arc: 70, cav: 60, cat: 1 }, buildings: {}, scouted: false },
-          { id: "bagdod", name: "Bag‘dod", x: 120, y: 585, owner: "jaloyir", terrain: "Daryo bo‘yi", incomeG: 115, incomeF: 100, wall: 2, garrison: { inf: 145, arc: 75, cav: 60, cat: 1 }, buildings: {}, scouted: false }
+          { id: "samarqand", name: "Samarqand", x: 565, y: 390, owner: "temur", terrain: "Voha", incomeG: 120, incomeF: 130, wall: 2, garrison: { h_arc: 40, h_cav: 35, i_arc: 60, i_spe: 70, eleph: 2, treb: 2 }, buildings: { qala: 1, otxona: 1, kazarma: 1, ferma: 1, bozor: 1, yogoch: 1 }, scouted: true },
+          { id: "buxoro", name: "Buxoro", x: 430, y: 380, owner: "temur", terrain: "Voha", incomeG: 95, incomeF: 105, wall: 1, garrison: { h_arc: 25, h_cav: 20, i_arc: 40, i_spe: 45, eleph: 0, treb: 1 }, buildings: { qala: 1, otxona: 0, kazarma: 1, ferma: 1, bozor: 0, yogoch: 0 }, scouted: true },
+          { id: "kesh", name: "Kesh", x: 585, y: 465, owner: "temur", terrain: "Tog‘ oldi", incomeG: 75, incomeF: 90, wall: 1, garrison: { h_arc: 15, h_cav: 10, i_arc: 20, i_spe: 24, eleph: 0, treb: 0 }, buildings: { qala: 0, otxona: 1, kazarma: 0, ferma: 1, bozor: 0, yogoch: 0 }, scouted: true },
+          { id: "nasaf", name: "Nasaf", x: 505, y: 485, owner: "temur", terrain: "Cho‘l", incomeG: 60, incomeF: 70, wall: 0, garrison: { h_arc: 15, h_cav: 10, i_arc: 20, i_spe: 25, eleph: 0, treb: 0 }, buildings: { qala: 0, otxona: 0, kazarma: 0, ferma: 1, bozor: 0, yogoch: 0 }, scouted: true },
+          { id: "termiz", name: "Termiz", x: 575, y: 555, owner: "husayn", terrain: "Daryo bo‘yi", incomeG: 80, incomeF: 90, wall: 1, garrison: { h_arc: 20, h_cav: 15, i_arc: 35, i_spe: 45, eleph: 0, treb: 0 }, buildings: {}, scouted: true },
+          { id: "balx", name: "Balx", x: 605, y: 635, owner: "husayn", terrain: "Tog‘ oldi", incomeG: 100, incomeF: 100, wall: 2, garrison: { h_arc: 30, h_cav: 25, i_arc: 50, i_spe: 60, eleph: 1, treb: 1 }, buildings: {}, scouted: false },
+          { id: "hirot", name: "Hirot", x: 425, y: 620, owner: "karta", terrain: "Voha", incomeG: 95, incomeF: 105, wall: 2, garrison: { h_arc: 25, h_cav: 20, i_arc: 45, i_spe: 50, eleph: 0, treb: 1 }, buildings: {}, scouted: false },
+          { id: "sheroz", name: "Sheroz", x: 265, y: 695, owner: "husayn", terrain: "Tog‘lik", incomeG: 85, incomeF: 75, wall: 1, garrison: { h_arc: 20, h_cav: 15, i_arc: 40, i_spe: 40, eleph: 0, treb: 0 }, buildings: {}, scouted: false },
+          { id: "urganch", name: "Urganch", x: 300, y: 270, owner: "xorazm", terrain: "Voha", incomeG: 100, incomeF: 95, wall: 2, garrison: { h_arc: 30, h_cav: 25, i_arc: 40, i_spe: 50, eleph: 0, treb: 1 }, buildings: {}, scouted: false },
+          { id: "xiva", name: "Xiva", x: 255, y: 350, owner: "xorazm", terrain: "Cho‘l", incomeG: 65, incomeF: 70, wall: 1, garrison: { h_arc: 15, h_cav: 12, i_arc: 25, i_spe: 30, eleph: 0, treb: 0 }, buildings: {}, scouted: false },
+          { id: "shosh", name: "Shosh (Toshkent)", x: 690, y: 295, owner: "mogul", terrain: "Voha", incomeG: 80, incomeF: 95, wall: 1, garrison: { h_arc: 25, h_cav: 18, i_arc: 35, i_spe: 45, eleph: 0, treb: 0 }, buildings: {}, scouted: false },
+          { id: "xoqand", name: "Xo‘qand", x: 785, y: 355, owner: "mogul", terrain: "Voha", incomeG: 75, incomeF: 95, wall: 1, garrison: { h_arc: 20, h_cav: 15, i_arc: 30, i_spe: 40, eleph: 0, treb: 0 }, buildings: {}, scouted: false },
+          { id: "andijon", name: "Andijon", x: 885, y: 325, owner: "mogul", terrain: "Tog‘ oldi", incomeG: 70, incomeF: 85, wall: 1, garrison: { h_arc: 20, h_cav: 15, i_arc: 30, i_spe: 35, eleph: 0, treb: 0 }, buildings: {}, scouted: false },
+          { id: "olmaliq", name: "Olmaliq", x: 840, y: 215, owner: "mogul", terrain: "Dasht", incomeG: 85, incomeF: 90, wall: 2, garrison: { h_arc: 35, h_cav: 25, i_arc: 40, i_spe: 50, eleph: 0, treb: 1 }, buildings: {}, scouted: false },
+          { id: "saroy", name: "Saroy-Berka", x: 185, y: 135, owner: "oltin", terrain: "Dasht", incomeG: 130, incomeF: 105, wall: 2, garrison: { h_arc: 55, h_cav: 45, i_arc: 50, i_spe: 60, eleph: 0, treb: 1 }, buildings: {}, scouted: false },
+          { id: "tabriz", name: "Tabriz", x: 145, y: 455, owner: "jaloyir", terrain: "Tog‘lik", incomeG: 110, incomeF: 90, wall: 2, garrison: { h_arc: 30, h_cav: 25, i_arc: 45, i_spe: 55, eleph: 1, treb: 1 }, buildings: {}, scouted: false },
+          { id: "bagdod", name: "Bag‘dod", x: 125, y: 585, owner: "jaloyir", terrain: "Daryo bo‘yi", incomeG: 120, incomeF: 105, wall: 2, garrison: { h_arc: 35, h_cav: 30, i_arc: 50, i_spe: 65, eleph: 1, treb: 1 }, buildings: {}, scouted: false }
         ],
-        logs: ["1370-yil: Amir Temur Samarqandda buyuk saltanatga asos soldi. Xazina: 600 oltin."]
+        logs: ["1370-yil: Buyuk saltanat boshlandi! Har bir shahar yonida askar kuchi soni ko‘rsatilgan. Endi qo‘shinni birlashtirish va Elchi yuborish ham ishlaydi!"]
       };
     }
 
     let state = loadState();
     function loadState() {
       try {
-        const raw = localStorage.getItem("temur_1370_v3");
+        const raw = localStorage.getItem("temur_1370_v5");
         if (raw) return JSON.parse(raw);
       } catch (e) {}
       return defaultState();
     }
     function saveState() {
-      try { localStorage.setItem("temur_1370_v3", JSON.stringify(state)); } catch (e) {}
+      try { localStorage.setItem("temur_1370_v5", JSON.stringify(state)); } catch (e) {}
     }
-
     function addLog(msg) {
       state.logs.unshift(`<b>${state.year}-yil:</b> ${msg}`);
       if (state.logs.length > 25) state.logs.pop();
-      renderLogs();
-      saveState();
+      renderLogs(); saveState();
     }
-
-    function totalArmy(g) { return (g.inf || 0) + (g.arc || 0) + (g.cav || 0) + (g.cat || 0) * 15; }
-    function getPlayerArmy() {
-      let sum = 0;
-      state.cities.filter(c => c.owner === "temur").forEach(c => sum += totalArmy(c.garrison));
-      return sum;
+    function sumGarrison(g) {
+      if (!g) return 0;
+      let t = 0;
+      UNIT_DEFS.forEach(u => t += (g[u.key] || 0));
+      return t;
     }
-    function getSelectedCity() {
-      return state.cities.find(c => c.id === state.selectedCityId) || state.cities[0];
+    function getPlayerTotals() {
+      const totals = {};
+      UNIT_DEFS.forEach(u => totals[u.key] = 0);
+      state.cities.filter(c => c.owner === "temur").forEach(c => {
+        UNIT_DEFS.forEach(u => totals[u.key] += (c.garrison[u.key] || 0));
+      });
+      return totals;
+    }
+    function getSelectedCity() { return state.cities.find(c => c.id === state.selectedCityId) || state.cities[0]; }
+    function getDiplo(faction) {
+      if (!state.diplomacy) state.diplomacy = {};
+      if (!state.diplomacy[faction]) state.diplomacy[faction] = { peace: false, trade: false };
+      return state.diplomacy[faction];
     }
 
     // =========================================================================
-    // 3. CANVAS VA XARITA (Realistik rangli pergament, cho'l, voha, dengizlar)
+    // 3. CANVAS VA KAMERA
     // =========================================================================
     const canvas = document.getElementById("stageCanvas");
     const ctx = canvas.getContext("2d");
-
     let dpr = 1, cw = 800, ch = 500;
     function resizeCanvas() {
-      const rect = canvas.parentElement.getBoundingClientRect();
+      const r = canvas.parentElement.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cw = rect.width; ch = rect.height;
-      canvas.width = cw * dpr;
-      canvas.height = ch * dpr;
+      cw = r.width; ch = r.height;
+      canvas.width = cw * dpr; canvas.height = ch * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     window.addEventListener("resize", resizeCanvas);
 
     let cam = { x: 520, y: 400, zoom: 0.9 };
     let dragging = false, lastX = 0, lastY = 0, dragMoved = false;
+    function zoomMap(f) { cam.zoom = Math.max(0.55, Math.min(2.2, cam.zoom * f)); SFX.click(); }
+    function resetMapView() { cam.x = 520; cam.y = 400; cam.zoom = Math.max(0.58, Math.min(1.35, Math.min(cw / 980, ch / 760) * 1.05)); SFX.click(); }
 
-    function zoomMap(factor) { cam.zoom = Math.max(0.55, Math.min(2.2, cam.zoom * factor)); SFX.click(); }
-    function resetMapView() {
-      cam.x = 520; cam.y = 400;
-      cam.zoom = Math.max(0.55, Math.min(1.4, Math.min(cw / 980, ch / 760) * 1.05));
-      SFX.click();
-    }
-
-    canvas.addEventListener("pointerdown", e => {
-      if (state.view !== "map") return;
-      dragging = true; dragMoved = false;
-      lastX = e.clientX; lastY = e.clientY;
-    });
+    canvas.addEventListener("pointerdown", e => { if (state.view !== "map") return; dragging = true; dragMoved = false; lastX = e.clientX; lastY = e.clientY; });
     window.addEventListener("pointermove", e => {
       if (!dragging || state.view !== "map") return;
       const dx = e.clientX - lastX, dy = e.clientY - lastY;
@@ -538,10 +655,10 @@
       if (!dragging) return;
       dragging = false;
       if (!dragMoved && state.view === "map") {
-        const rect = canvas.getBoundingClientRect();
-        const mx = (e.clientX - rect.left - cw / 2) / cam.zoom + cam.x;
-        const my = (e.clientY - rect.top - ch / 2) / cam.zoom + cam.y;
-        let hit = null, bestD = 32 / cam.zoom + 18;
+        const r = canvas.getBoundingClientRect();
+        const mx = (e.clientX - r.left - cw / 2) / cam.zoom + cam.x;
+        const my = (e.clientY - r.top - ch / 2) / cam.zoom + cam.y;
+        let hit = null, bestD = 30 / cam.zoom + 18;
         for (const c of state.cities) {
           const d = Math.hypot(c.x - mx, c.y - my);
           if (d < bestD) { bestD = d; hit = c; }
@@ -549,47 +666,208 @@
         if (hit) { state.selectedCityId = hit.id; SFX.click(); renderUI(); }
       }
     });
-    canvas.addEventListener("wheel", e => {
-      if (state.view !== "map") return;
-      e.preventDefault();
-      zoomMap(e.deltaY < 0 ? 1.1 : 0.9);
-    }, { passive: false });
+    canvas.addEventListener("wheel", e => { if (state.view !== "map") return; e.preventDefault(); zoomMap(e.deltaY < 0 ? 1.1 : 0.9); }, { passive: false });
 
     // =========================================================================
-    // 4. JONLI JANG
+    // 4. ASKAR SILUETLARINI CHIZISH
     // =========================================================================
-    let battle = null;
-    function startBattle(targetCity) {
-      const playerCities = state.cities.filter(c => c.owner === "temur");
-      let pInf = 0, pArc = 0, pCav = 0, pCat = 0;
-      playerCities.forEach(c => {
-        pInf += c.garrison.inf; pArc += c.garrison.arc; pCav += c.garrison.cav; pCat += c.garrison.cat;
-      });
-      if (pInf + pArc + pCav + pCat === 0) {
-        addLog("Hujum uchun qo‘shin yetarli emas!");
-        return;
-      }
-      const units = [];
-      const spawn = (team, type, count, xBase) => {
-        const vc = Math.min(26, Math.max(type === "cat" ? (count > 0 ? 1 : 0) : 2, Math.ceil(count / 8)));
-        for (let i = 0; i < vc; i++) {
-          units.push({
-            team, type,
-            x: xBase + (Math.random() - 0.5) * 90 + (type === "arc" ? (team === "p" ? -60 : 60) : type === "cat" ? (team === "p" ? -110 : 110) : 0),
-            y: 120 + Math.random() * 240,
-            hp: type === "cav" ? 45 : type === "inf" ? 35 : type === "cat" ? 70 : 25,
-            maxHp: type === "cav" ? 45 : type === "inf" ? 35 : type === "cat" ? 70 : 25,
-            speed: type === "cav" ? 1.9 : type === "inf" ? 1.15 : type === "arc" ? 0.95 : 0.45,
-            range: type === "cat" ? 260 : type === "arc" ? 150 : 22,
-            atk: type === "cat" ? 18 : type === "cav" ? 9 : type === "arc" ? 7 : 6,
-            cd: Math.random() * 40
-          });
+    function drawUnitSprite(x, y, type, team, tick) {
+      const mainCol = team === "p" ? "#1aa3c2" : "#c73838";
+      const darkCol = team === "p" ? "#0d5161" : "#6b1b1b";
+      const dir = team === "p" ? 1 : -1;
+      const bob = Math.sin(tick * 0.14 + x * 0.1) * 1.6;
+
+      ctx.save();
+      ctx.translate(x, y + bob);
+      ctx.fillStyle = "rgba(0,0,0,0.28)";
+      ctx.beginPath(); ctx.ellipse(0, 10 - bob, type === "eleph" ? 16 : type === "treb" ? 18 : 10, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+
+      if (type === "eleph") {
+        ctx.fillStyle = "#5d646b";
+        ctx.beginPath(); ctx.ellipse(0, -3, 15, 11, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#2b2f33"; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.beginPath(); ctx.arc(dir * 12, -5, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#5d646b"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(dir * 17, -4); ctx.quadraticCurveTo(dir * 22, 2, dir * 18, 7); ctx.stroke();
+        ctx.strokeStyle = "#f5efe0"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(dir * 15, -1); ctx.lineTo(dir * 22, -4); ctx.stroke();
+        ctx.fillStyle = mainCol; ctx.fillRect(-7, -19, 14, 10);
+        ctx.strokeStyle = "#e6b84d"; ctx.lineWidth = 1.5; ctx.strokeRect(-7, -19, 14, 10);
+      } else if (type === "treb") {
+        ctx.strokeStyle = "#5c3d22"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(-13, 8); ctx.lineTo(0, -14); ctx.lineTo(13, 8); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-16, 8); ctx.lineTo(16, 8); ctx.stroke();
+        const swing = Math.sin(tick * 0.08) * 0.2;
+        ctx.save(); ctx.translate(0, -12); ctx.rotate(swing * dir);
+        ctx.strokeStyle = "#8a5e34"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(-14 * dir, 6); ctx.lineTo(16 * dir, -10); ctx.stroke();
+        ctx.fillStyle = "#444"; ctx.beginPath(); ctx.arc(-13 * dir, 9, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        ctx.fillStyle = mainCol; ctx.fillRect(-3, -22, 7, 5);
+      } else if (type === "h_cav" || type === "h_arc") {
+        ctx.fillStyle = type === "h_cav" ? "#7a5330" : "#9c6b3b";
+        ctx.beginPath(); ctx.ellipse(0, 1, 12, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#2b1c0e"; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.beginPath(); ctx.arc(dir * 10, -5, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = mainCol; ctx.beginPath(); ctx.roundRect(-5, -14, 10, 11, 3); ctx.fill();
+        ctx.fillStyle = "#d9c29c"; ctx.beginPath(); ctx.arc(0, -17, 4, 0, Math.PI * 2); ctx.fill();
+        if (type === "h_cav") {
+          ctx.strokeStyle = "#e6b84d"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(-4 * dir, -7); ctx.lineTo(18 * dir, -18); ctx.stroke();
+          ctx.fillStyle = mainCol; ctx.fillRect(-10 * dir, -24, 8 * dir, 5);
+        } else {
+          ctx.strokeStyle = "#e6b84d"; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(dir * 7, -11, 7, -Math.PI * 0.45, Math.PI * 0.45, dir < 0); ctx.stroke();
         }
+      } else {
+        ctx.fillStyle = mainCol; ctx.beginPath(); ctx.roundRect(-5, -10, 10, 14, 3); ctx.fill();
+        ctx.strokeStyle = darkCol; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.fillStyle = "#cfd6dc"; ctx.beginPath(); ctx.arc(0, -14, 4.5, 0, Math.PI * 2); ctx.fill();
+        if (type === "i_spe") {
+          ctx.fillStyle = "#e6b84d"; ctx.beginPath(); ctx.arc(dir * 6, -4, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#dfe6ed"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(dir * 4, 2); ctx.lineTo(dir * 12, -20); ctx.stroke();
+        } else {
+          ctx.strokeStyle = "#e6b84d"; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(dir * 6, -8, 7, -Math.PI * 0.45, Math.PI * 0.45, dir < 0); ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 5. QO'SHINNI BIRLASHTIRIB HUJUM QILISH (RALLY MODAL)
+    // =========================================================================
+    let selectedRallyIds = new Set();
+    function openRallyModal() {
+      const target = getSelectedCity();
+      if (!target || target.owner === "temur") return;
+      const myCities = state.cities.filter(c => c.owner === "temur" && sumGarrison(c.garrison) > 0);
+      if (myCities.length === 0) { addLog("Hujum uchun birorta shaharda askar yo‘q!"); return; }
+      selectedRallyIds = new Set(myCities.map(c => c.id));
+      document.getElementById("rallyTitle").textContent = `⚔️ ${target.name} ga hujum (Birlashtirish)`;
+      renderRallyModal();
+      document.getElementById("rallyModal").classList.add("open");
+      SFX.click();
+    }
+    function toggleRallyCity(id) {
+      if (selectedRallyIds.has(id)) selectedRallyIds.delete(id);
+      else selectedRallyIds.add(id);
+      renderRallyModal();
+    }
+    function renderRallyModal() {
+      const target = getSelectedCity();
+      const myCities = state.cities.filter(c => c.owner === "temur");
+      let totalMine = 0;
+      document.getElementById("rallyList").innerHTML = myCities.map(c => {
+        const cnt = sumGarrison(c.garrison);
+        const chk = selectedRallyIds.has(c.id);
+        if (chk) totalMine += cnt;
+        return `
+          <label class="rally-item" onclick="event.preventDefault(); toggleRallyCity('${c.id}')">
+            <span style="display:flex;align-items:center;">
+              <input type="checkbox" ${chk ? "checked" : ""} />
+              <b>${c.name}</b>
+            </span>
+            <span style="color:var(--gold); font-weight:800;">${cnt} askar</span>
+          </label>
+        `;
+      }).join("");
+      document.getElementById("rallyMine").textContent = totalMine + " askar";
+      document.getElementById("rallyEnemy").textContent = target.scouted ? (sumGarrison(target.garrison) + " askar") : "??? (Razvedka qiling)";
+    }
+    function confirmRallyAttack() {
+      const target = getSelectedCity();
+      const combined = {};
+      UNIT_DEFS.forEach(u => combined[u.key] = 0);
+      state.cities.filter(c => selectedRallyIds.has(c.id)).forEach(c => {
+        UNIT_DEFS.forEach(u => combined[u.key] += (c.garrison[u.key] || 0));
+      });
+      if (sumGarrison(combined) === 0) { addLog("Kamida 1 ta shahardan askar tanlang!"); return; }
+      closeModals();
+      startBattle(target, combined);
+    }
+
+    // =========================================================================
+    // 6. ELCHI (DIPLOMATIYA)
+    // =========================================================================
+    function openDiploModal() {
+      const target = getSelectedCity();
+      if (!target || target.owner === "temur") return;
+      const f = FACTIONS[target.owner];
+      const d = getDiplo(target.owner);
+      document.getElementById("diploTitle").textContent = `📜 Elchi: ${f.name}`;
+      document.getElementById("diploStatus").innerHTML = `
+        Davlat: <b style="color:${f.color}">${f.name}</b> (${target.name})<br/>
+        Holat: ${d.peace ? "<b style='color:#7ae582'>🕊️ Sulh tuzilgan</b>" : "<b style='color:#ff8f8f'>⚔️ Urush / Raqib</b>"} •
+        Savdo: ${d.trade ? "<b style='color:#ffd66b'>Faol (+45 oltin/yil)</b>" : "Yo‘q"}
+      `;
+      document.getElementById("diploModal").classList.add("open");
+      SFX.click();
+    }
+    function sendEnvoy(type) {
+      const target = getSelectedCity();
+      const f = FACTIONS[target.owner];
+      const d = getDiplo(target.owner);
+      if (type === "trade") {
+        if (d.trade) { addLog(`${f.name} bilan savdo allaqachon faol.`); return; }
+        if (state.gold < 80) { addLog("Savdo shartnomasi uchun 80 oltin kerak!"); return; }
+        state.gold -= 80; d.trade = true;
+        SFX.coin(); addLog(`${f.name} bilan savdo shartnomasi tuzildi (+45 oltin/yil).`);
+      } else if (type === "peace") {
+        if (d.peace) { addLog(`${f.name} bilan sulh allaqachon tuzilgan.`); return; }
+        if (state.gold < 60) { addLog("Sulh uchun 60 oltin kerak!"); return; }
+        state.gold -= 60; d.peace = true;
+        SFX.click(); addLog(`${f.name} bilan tinchlik sulhi imzolandi!`);
+      } else if (type === "demand") {
+        const myPower = sumGarrison(getPlayerTotals());
+        const enemyPower = sumGarrison(target.garrison);
+        if (myPower >= enemyPower * 1.4) {
+          target.owner = "temur"; target.scouted = true;
+          target.buildings = { qala: 1, otxona: 0, kazarma: 1, ferma: 1, bozor: 0, yogoch: 0 };
+          SFX.victory();
+          addLog(`Elchi natijasi: ${target.name} jangsiz taslim bo‘ldi va saltanatingizga qo‘shildi!`);
+        } else {
+          SFX.defeat();
+          addLog(`${f.name} elchingizni rad etdi. Ko‘proq qo‘shin to‘plab talab qiling (hozirgi kuchingiz ${myPower}, kerakli kuch ${Math.ceil(enemyPower * 1.4)}).`);
+        }
+      }
+      closeModals(); renderUI();
+    }
+    function closeModals() {
+      document.getElementById("rallyModal").classList.remove("open");
+      document.getElementById("diploModal").classList.remove("open");
+    }
+
+    // =========================================================================
+    // 7. JANG SIMULYATSIYASI
+    // =========================================================================
+    let battle = null, animTick = 0;
+    function startBattle(targetCity, combinedTotals) {
+      const units = [];
+      const spawn = (team, totals, xBase, dir) => {
+        UNIT_DEFS.forEach(def => {
+          const cnt = totals[def.key] || 0;
+          if (cnt <= 0) return;
+          const vc = (def.key === "eleph" || def.key === "treb") ? Math.min(4, Math.max(1, Math.ceil(cnt / 2))) : Math.min(11, Math.max(1, Math.ceil(cnt / 15)));
+          const offsetX = def.rng > 100 ? -dir * 55 : (def.key === "h_cav" || def.key === "h_arc") ? dir * 25 : 0;
+          for (let i = 0; i < vc; i++) {
+            units.push({
+              team, type: def.key,
+              x: xBase + offsetX + (Math.random() - 0.5) * 65,
+              y: 110 + Math.random() * 260,
+              hp: def.hp, maxHp: def.hp,
+              atk: def.atk, speed: def.spd, range: def.rng,
+              cd: Math.random() * 35
+            });
+          }
+        });
       };
-      spawn("p", "inf", pInf, 150); spawn("p", "arc", pArc, 130); spawn("p", "cav", pCav, 180); spawn("p", "cat", pCat, 100);
-      spawn("e", "inf", targetCity.garrison.inf, 630); spawn("e", "arc", targetCity.garrison.arc, 650); spawn("e", "cav", targetCity.garrison.cav, 600); spawn("e", "cat", targetCity.garrison.cat, 690);
+      spawn("p", combinedTotals, 175, 1);
+      spawn("e", targetCity.garrison, 625, -1);
+
       battle = { targetCityId: targetCity.id, targetName: targetCity.name, units, projectiles: [], particles: [], ended: false, result: "" };
-      SFX.hooves(); SFX.siege();
+      SFX.hooves(); SFX.elephant(); SFX.siege();
       switchView("battle");
     }
 
@@ -601,23 +879,23 @@
         battle.ended = true;
         const target = state.cities.find(c => c.id === battle.targetCityId);
         if (aliveP.length > 0) {
-          battle.result = "G‘ALABA! " + battle.targetName + " egallandi!";
+          battle.result = `G‘ALABA! ${battle.targetName} fath etildi!`;
           SFX.victory();
           if (target) {
             target.owner = "temur"; target.scouted = true;
-            target.buildings = { qala: 1, otxona: 0, kazarma: 1, ferma: 1 };
-            target.garrison = { inf: Math.max(20, aliveP.length * 6), arc: 20, cav: 15, cat: 0 };
-            state.gold += 140;
-            addLog(`${battle.targetName} shahri fath etildi! +140 oltin o‘lja.`);
+            target.buildings = { qala: 1, otxona: 0, kazarma: 1, ferma: 1, bozor: 0, yogoch: 0 };
+            target.garrison = { h_arc: 15, h_cav: 10, i_arc: 25, i_spe: 30, eleph: 0, treb: 0 };
+            state.gold += 160;
+            addLog(`${battle.targetName} shahri egallandi! +160 oltin o‘lja.`);
           }
         } else {
           battle.result = "MAG‘LUBIYAT! Qo‘shin chekindi.";
           SFX.defeat();
           addLog(`${battle.targetName} jangida qo‘shin mag‘lub bo‘ldi.`);
         }
-        renderUI();
-        return;
+        renderUI(); return;
       }
+
       for (const u of battle.units) {
         if (u.hp <= 0) continue;
         const enemies = u.team === "p" ? aliveE : aliveP;
@@ -628,28 +906,32 @@
         }
         if (!nearest) continue;
         if (bestD > u.range) {
-          const ang = Math.atan2(nearest.y - u.y, nearest.x - u.x);
-          u.x += Math.cos(ang) * u.speed; u.y += Math.sin(ang) * u.speed;
+          const a = Math.atan2(nearest.y - u.y, nearest.x - u.x);
+          u.x += Math.cos(a) * u.speed; u.y += Math.sin(a) * u.speed;
         } else {
           u.cd--;
           if (u.cd <= 0) {
-            u.cd = u.type === "cat" ? 95 : u.type === "arc" ? 55 : 32;
-            if (u.type === "arc" || u.type === "cat") {
-              battle.projectiles.push({ x: u.x, y: u.y - 8, tx: nearest.x, ty: nearest.y, target: nearest, dmg: u.atk, type: u.type, life: 0, maxLife: u.type === "cat" ? 36 : 18 });
-              if (u.type === "cat") SFX.siege(); else if (Math.random() < 0.25) SFX.arrow();
+            u.cd = u.type === "treb" ? 100 : (u.type === "i_arc" || u.type === "h_arc") ? 50 : 34;
+            if (u.type === "i_arc" || u.type === "h_arc" || u.type === "treb") {
+              battle.projectiles.push({ sx: u.x, sy: u.y - 10, tx: nearest.x, ty: nearest.y, target: nearest, dmg: u.atk, type: u.type, life: 0, maxLife: u.type === "treb" ? 38 : 18 });
+              if (u.type === "treb") SFX.siege(); else if (Math.random() < 0.22) SFX.arrow();
             } else {
               nearest.hp -= u.atk;
-              for (let i = 0; i < 4; i++) battle.particles.push({ x: nearest.x, y: nearest.y - 5, vx: (Math.random()-0.5)*3, vy: (Math.random()-0.5)*3-1, color: u.team==="p"?"#7de2f5":"#ff8c8c", life: 12 });
-              if (Math.random() < 0.2) SFX.sword();
+              for (let i = 0; i < 4; i++) battle.particles.push({ x: nearest.x, y: nearest.y - 6, vx: (Math.random()-0.5)*3.2, vy: (Math.random()-0.5)*3-1, color: u.team==="p"?"#7de2f5":"#ff8f8f", life: 13 });
+              if (u.type === "eleph") SFX.elephant(); else if (Math.random() < 0.18) SFX.sword();
             }
           }
         }
       }
       for (const p of battle.projectiles) {
         p.life++;
-        p.x += (p.tx - p.x) / Math.max(1, p.maxLife - p.life + 1);
-        p.y += (p.ty - p.y) / Math.max(1, p.maxLife - p.life + 1);
-        if (p.life >= p.maxLife) { p.done = true; if (p.target && p.target.hp > 0) p.target.hp -= p.dmg; }
+        if (p.life >= p.maxLife) {
+          p.done = true;
+          if (p.target && p.target.hp > 0) p.target.hp -= p.dmg;
+          if (p.type === "treb") {
+            for (let i = 0; i < 12; i++) battle.particles.push({ x: p.tx, y: p.ty, vx: (Math.random()-0.5)*5, vy: (Math.random()-0.8)*4, color: i%2===0?"#ffaa33":"#d9c29c", life: 18 });
+          }
+        }
       }
       battle.projectiles = battle.projectiles.filter(p => !p.done);
       battle.particles.forEach(pt => { pt.x += pt.vx; pt.y += pt.vy; pt.life--; });
@@ -657,286 +939,229 @@
     }
 
     // =========================================================================
-    // 5. CHIZISH FUNKSIYALARI — RANGLI TARIXIY XARITA & YAXSHILANGAN BAZA
+    // 8. GRAND TABLETOP MAP (Shahar nomi + ASKAR SONI ko'rsatilgan!)
     // =========================================================================
     function drawMap() {
-      // Issiq tarixiy pergament/cho'l foni (qora emas!)
-      const g = ctx.createRadialGradient(cw * 0.5, ch * 0.5, 40, cw * 0.5, ch * 0.5, Math.max(cw, ch) * 0.85);
-      g.addColorStop(0, "#e7d4ad");
-      g.addColorStop(0.55, "#d4ba8a");
-      g.addColorStop(1, "#b89b6a");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, cw, ch);
+      const room = ctx.createRadialGradient(cw/2, ch/2, 80, cw/2, ch/2, Math.max(cw, ch)*0.8);
+      room.addColorStop(0, "#2b2117"); room.addColorStop(0.7, "#140f0a"); room.addColorStop(1, "#090705");
+      ctx.fillStyle = room; ctx.fillRect(0, 0, cw, ch);
+
+      const rx = Math.min(cw * 0.47, 560), ry = Math.min(ch * 0.44, 340);
 
       ctx.save();
-      ctx.translate(cw / 2, ch / 2);
-      ctx.scale(cam.zoom, cam.zoom);
-      ctx.translate(-cam.x, -cam.y);
+      ctx.beginPath(); ctx.ellipse(cw/2, ch/2, rx + 18, ry + 16, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#1c150e"; ctx.fill();
+      ctx.lineWidth = 5; ctx.strokeStyle = "#9c7422"; ctx.stroke();
 
-      // Yashil vohalar va vodiy hududlari
-      const oases = [
-        [520, 415, 115, 70, "rgba(116, 158, 92, 0.42)"], // Zarafshon / Samarqand-Buxoro
-        [790, 330, 120, 58, "rgba(105, 150, 82, 0.4)"],  // Farg'ona vodiysi
-        [275, 295, 75, 65, "rgba(105, 148, 86, 0.36)"],  // Xorazm vohasi
-        [430, 620, 95, 55, "rgba(120, 156, 96, 0.32)"],  // Xuroson / Hirot
-        [140, 560, 85, 95, "rgba(112, 152, 92, 0.32)"]   // Mesopatamiya
+      ctx.beginPath(); ctx.ellipse(cw/2, ch/2, rx, ry, 0, 0, Math.PI * 2);
+      ctx.clip();
+
+      const pg = ctx.createRadialGradient(cw/2, ch/2, 30, cw/2, ch/2, rx * 1.15);
+      pg.addColorStop(0, "#e8d2a2"); pg.addColorStop(0.5, "#cfb17c"); pg.addColorStop(1, "#8c6d42");
+      ctx.fillStyle = pg; ctx.fillRect(0, 0, cw, ch);
+
+      ctx.save();
+      ctx.translate(cw/2, ch/2); ctx.scale(cam.zoom, cam.zoom); ctx.translate(-cam.x, -cam.y);
+
+      const lands = [
+        [525, 415, 130, 75, "rgba(105, 145, 78, 0.45)"],
+        [790, 325, 125, 62, "rgba(95, 140, 72, 0.42)"],
+        [285, 290, 82, 65, "rgba(95, 138, 76, 0.4)"],
+        [430, 625, 110, 58, "rgba(110, 145, 86, 0.35)"],
+        [150, 550, 95, 95, "rgba(102, 142, 82, 0.35)"],
+        [340, 110, 260, 75, "rgba(118, 142, 92, 0.25)"]
       ];
-      oases.forEach(([ox, oy, rx, ry, col]) => {
-        ctx.fillStyle = col;
-        ctx.beginPath(); ctx.ellipse(ox, oy, rx, ry, 0.12, 0, Math.PI * 2); ctx.fill();
+      lands.forEach(([x, y, w, h, col]) => { ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(x, y, w, h, 0.12, 0, Math.PI * 2); ctx.fill(); });
+
+      ctx.fillStyle = "#3f7d99"; ctx.strokeStyle = "#265266"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(62, 200); ctx.bezierCurveTo(118, 185, 145, 250, 132, 315); ctx.bezierCurveTo(148, 370, 128, 428, 82, 435); ctx.bezierCurveTo(38, 410, 42, 325, 58, 275); ctx.bezierCurveTo(35, 240, 45, 210, 62, 200); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(300, 145); ctx.bezierCurveTo(340, 122, 382, 140, 376, 178); ctx.bezierCurveTo(360, 208, 315, 206, 298, 180); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(95, 705); ctx.bezierCurveTo(165, 680, 225, 730, 210, 790); ctx.lineTo(80, 790); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      ctx.strokeStyle = "#2f7da0"; ctx.lineWidth = 5; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(645, 565); ctx.quadraticCurveTo(500, 480, 390, 390); ctx.quadraticCurveTo(320, 310, 325, 195); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(940, 320); ctx.quadraticCurveTo(790, 330, 675, 290); ctx.quadraticCurveTo(520, 225, 368, 175); ctx.stroke();
+
+      const mts = [[660,520],[705,505],[750,485],[815,445],[865,425],[915,400],[755,245],[795,225],[205,500],[238,515],[310,665],[345,650],[490,680]];
+      mts.forEach(([mx, my]) => {
+        ctx.fillStyle = "rgba(0,0,0,0.16)"; ctx.beginPath(); ctx.ellipse(mx + 6, my + 16, 24, 6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#7a6140"; ctx.beginPath(); ctx.moveTo(mx-25, my+16); ctx.lineTo(mx, my-23); ctx.lineTo(mx+25, my+16); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#a3875e"; ctx.beginPath(); ctx.moveTo(mx, my-23); ctx.lineTo(mx+25, my+16); ctx.lineTo(mx+4, my+16); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#f2ece1"; ctx.beginPath(); ctx.moveTo(mx-7, my-12); ctx.lineTo(mx, my-23); ctx.lineTo(mx+7, my-12); ctx.lineTo(mx, my-8); ctx.closePath(); ctx.fill();
       });
 
-      // Kaspiy va Orol dengizlari (realistik ko'k)
-      ctx.fillStyle = "#5b9ab5";
-      ctx.strokeStyle = "#3f748c";
-      ctx.lineWidth = 3;
-      // Kaspiy
-      ctx.beginPath(); ctx.ellipse(85, 310, 58, 125, -0.08, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      // Orol
-      ctx.beginPath(); ctx.ellipse(335, 165, 42, 34, 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      const sam = state.cities.find(c => c.id === "samarqand");
+      const sel = getSelectedCity();
+      if (sam && sel && sel.id !== sam.id) {
+        const midX = (sam.x + sel.x)/2, midY = (sam.y + sel.y)/2 - 42;
+        ctx.strokeStyle = sel.owner === "temur" ? "rgba(62, 224, 255, 0.85)" : "rgba(255, 200, 72, 0.9)";
+        ctx.lineWidth = 4; ctx.setLineDash([10, 7]);
+        ctx.lineDashOffset = -animTick * 0.6;
+        ctx.beginPath(); ctx.moveTo(sam.x, sam.y); ctx.quadraticCurveTo(midX, midY, sel.x, sel.y); ctx.stroke();
+        ctx.setLineDash([]);
+      }
 
-      ctx.fillStyle = "rgba(25, 58, 74, 0.72)";
-      ctx.font = "italic 700 12px Georgia, serif";
-      ctx.textAlign = "center";
-      ctx.fillText("Kaspiy", 85, 315);
-      ctx.fillText("Orol", 335, 168);
+      ctx.fillStyle = "rgba(66, 46, 22, 0.45)";
+      ctx.font = "800 17px Georgia, serif"; ctx.textAlign = "center";
+      ctx.fillText("MOVAROUNNAHR", 545, 340);
+      ctx.fillText("DASHTI QIPCHOQ", 510, 120);
+      ctx.fillText("XUROSON", 410, 565);
 
-      // Amudaryo va Sirdaryo
-      ctx.strokeStyle = "#3a88ab";
-      ctx.lineWidth = 5.5;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(640, 565); ctx.quadraticCurveTo(500, 480, 390, 390);
-      ctx.quadraticCurveTo(320, 310, 325, 195);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(935, 320); ctx.quadraticCurveTo(790, 330, 675, 290);
-      ctx.quadraticCurveTo(520, 225, 368, 175);
-      ctx.stroke();
-
-      // Daryo yozuvlari
-      ctx.fillStyle = "#1f5a75";
-      ctx.font = "italic 600 11px Georgia, serif";
-      ctx.fillText("Amudaryo", 455, 445);
-      ctx.fillText("Sirdaryo", 605, 240);
-
-      // Tog' tizmalari (soya va qor uchi bilan)
-      const mountains = [
-        [660, 520], [705, 505], [750, 485], [815, 445], [865, 425], [915, 400],
-        [755, 245], [790, 225], [205, 500], [235, 515], [310, 665], [345, 650]
-      ];
-      mountains.forEach(([mx, my]) => {
-        ctx.fillStyle = "#8a704c";
-        ctx.beginPath(); ctx.moveTo(mx - 26, my + 16); ctx.lineTo(mx, my - 22); ctx.lineTo(mx + 26, my + 16); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = "#a68c66";
-        ctx.beginPath(); ctx.moveTo(mx, my - 22); ctx.lineTo(mx + 26, my + 16); ctx.lineTo(mx + 4, my + 16); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = "#f2ede4";
-        ctx.beginPath(); ctx.moveTo(mx - 7, my - 11); ctx.lineTo(mx, my - 22); ctx.lineTo(mx + 7, my - 11); ctx.lineTo(mx, my - 8); ctx.closePath(); ctx.fill();
-      });
-
-      // Mintaqa nomlari (1370-yil)
-      ctx.fillStyle = "rgba(84, 62, 34, 0.42)";
-      ctx.font = "800 18px Georgia, serif";
-      ctx.fillText("MOVAROUNNAHR", 545, 345);
-      ctx.fillText("DASHTI QIPCHOQ", 500, 120);
-      ctx.fillText("XUROSON", 405, 565);
-
-      // Buyuk Ipak yo'li chiziqlari
-      ctx.strokeStyle = "rgba(110, 74, 34, 0.45)";
-      ctx.lineWidth = 2;
-      ctx.setLineDash([7, 6]);
-      const links = [
-        ["samarqand", "buxoro"], ["samarqand", "kesh"], ["samarqand", "shosh"], ["samarqand", "xoqand"],
-        ["buxoro", "nasaf"], ["buxoro", "xiva"], ["xiva", "urganch"], ["kesh", "termiz"],
-        ["termiz", "balx"], ["balx", "hirot"], ["hirot", "sheroz"], ["xoqand", "andijon"],
-        ["shosh", "olmaliq"], ["urganch", "saroy"], ["hirot", "tabriz"], ["tabriz", "bagdod"]
-      ];
-      links.forEach(([a, b]) => {
-        const ca = state.cities.find(c => c.id === a), cb = state.cities.find(c => c.id === b);
-        if (ca && cb) { ctx.beginPath(); ctx.moveTo(ca.x, ca.y); ctx.lineTo(cb.x, cb.y); ctx.stroke(); }
-      });
-      ctx.setLineDash([]);
-
-      // Shaharlar
+      // Shaharlar + ASKAR KUCHI SONI (Masalan: Kesh • 69)
       state.cities.forEach(c => {
         const f = FACTIONS[c.owner] || FACTIONS.temur;
         const isSel = c.id === state.selectedCityId;
+        const showArmy = c.owner === "temur" || c.scouted;
+        const armyCnt = showArmy ? sumGarrison(c.garrison) : "?";
 
         if (isSel) {
-          ctx.beginPath();
-          ctx.arc(c.x, c.y, 24 + Math.sin(Date.now() * 0.006) * 3, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(230, 184, 77, 0.35)";
-          ctx.fill();
-          ctx.strokeStyle = "#8a5a0a";
-          ctx.lineWidth = 2.5;
-          ctx.stroke();
+          ctx.beginPath(); ctx.arc(c.x, c.y, 23 + Math.sin(animTick * 0.08) * 3, 0, Math.PI * 2);
+          ctx.fillStyle = f.glow; ctx.fill();
+          ctx.strokeStyle = "#ffd66b"; ctx.lineWidth = 2.5; ctx.stroke();
         }
-
-        // Shahar soyasi
-        ctx.fillStyle = "rgba(0,0,0,0.22)";
-        ctx.beginPath(); ctx.ellipse(c.x, c.y + 11, 12, 5, 0, 0, Math.PI * 2); ctx.fill();
-
-        // Qal'a doirasi
-        ctx.beginPath();
-        ctx.arc(c.x, c.y, 13, 0, Math.PI * 2);
-        ctx.fillStyle = f.color;
-        ctx.fill();
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = isSel ? "#fff" : "#2e2214";
-        ctx.stroke();
-
-        ctx.fillStyle = "#fff";
-        ctx.font = "bold 11px sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
+        ctx.fillStyle = "rgba(0,0,0,0.28)"; ctx.beginPath(); ctx.ellipse(c.x, c.y+11, 13, 5, 0, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(c.x, c.y, 13, 0, Math.PI*2); ctx.fillStyle = f.color; ctx.fill();
+        ctx.lineWidth = 2.5; ctx.strokeStyle = isSel ? "#fff" : "#261a0e"; ctx.stroke();
+        ctx.fillStyle = "#fff"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText("🏰", c.x, c.y + 0.5);
 
-        // Shahar nomi
-        const label = c.name;
+        // Shahar nomi + askar soni badge
+        const lbl = `${c.name} • ${armyCnt}`;
         ctx.font = "700 12px Georgia, serif";
-        const tw = ctx.measureText(label).width;
-        ctx.fillStyle = isSel ? "#2b2012" : "rgba(250, 243, 224, 0.9)";
-        ctx.strokeStyle = isSel ? "#e6b84d" : "rgba(110, 82, 42, 0.5)";
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.roundRect(c.x - tw / 2 - 6, c.y - 34, tw + 12, 18, 5);
-        ctx.fill(); ctx.stroke();
+        const tw = ctx.measureText(lbl).width;
+        ctx.fillStyle = isSel ? "#1f170e" : "rgba(250, 241, 218, 0.94)";
+        ctx.strokeStyle = isSel ? "#e6b84d" : "rgba(110, 82, 42, 0.65)"; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.roundRect(c.x - tw/2 - 7, c.y - 35, tw + 14, 19, 6); ctx.fill(); ctx.stroke();
         ctx.fillStyle = isSel ? "#ffd66b" : "#2b1d0e";
-        ctx.fillText(label, c.x, c.y - 25);
+        ctx.fillText(lbl, c.x, c.y - 25.5);
       });
 
       ctx.restore();
+      ctx.restore();
+
+      ctx.beginPath(); ctx.ellipse(cw/2, ch/2, rx, ry, 0, 0, Math.PI * 2);
+      ctx.lineWidth = 3; ctx.strokeStyle = "rgba(245, 208, 108, 0.78)"; ctx.stroke();
     }
 
+    // =========================================================================
+    // 9. JONLI BAZA & JANG MAYDONI
+    // =========================================================================
     function drawBase() {
       const city = getSelectedCity();
-      // Yorug' osmon va yashil tekislik
       const bg = ctx.createLinearGradient(0, 0, 0, ch);
-      bg.addColorStop(0, "#7ab2cf");
-      bg.addColorStop(0.28, "#b7d6c7");
-      bg.addColorStop(0.32, "#7ca362");
-      bg.addColorStop(1, "#5c7d46");
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, cw, ch);
+      bg.addColorStop(0, "#6fa5c2"); bg.addColorStop(0.28, "#b7d4c5"); bg.addColorStop(0.32, "#769c5d"); bg.addColorStop(1, "#53703f");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, cw, ch);
 
-      const cx = cw / 2, cy = ch * 0.56;
-      const rw = Math.min(cw * 0.43, 310), rh = Math.min(ch * 0.36, 165);
+      const cx = cw/2, cy = ch * 0.52;
+      const rw = Math.min(cw * 0.42, 305), rh = Math.min(ch * 0.34, 155);
 
-      // Tashqi soyasi
-      ctx.fillStyle = "rgba(0,0,0,0.18)";
-      ctx.beginPath(); ctx.ellipse(cx, cy + 12, rw + 14, rh + 12, 0, 0, Math.PI * 2); ctx.fill();
-
-      // Qal'a devori (qum-g'isht rang)
-      ctx.fillStyle = "#b89b6e";
-      ctx.strokeStyle = "#7a603b";
-      ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.ellipse(cx, cy, rw, rh, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-      // Ichki yashil hovli + tosh yo'laklar
-      ctx.fillStyle = "#5f8a4b";
-      ctx.beginPath(); ctx.ellipse(cx, cy, rw * 0.84, rh * 0.82, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(0,0,0,0.2)"; ctx.beginPath(); ctx.ellipse(cx, cy + 12, rw + 14, rh + 12, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = "#b89b6e"; ctx.strokeStyle = "#7a603b"; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.ellipse(cx, cy, rw, rh, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#5c8549"; ctx.beginPath(); ctx.ellipse(cx, cy, rw*0.84, rh*0.82, 0, 0, Math.PI*2); ctx.fill();
       ctx.strokeStyle = "#d9c5a0"; ctx.lineWidth = 10;
-      ctx.beginPath(); ctx.moveTo(cx - rw * 0.65, cy); ctx.lineTo(cx + rw * 0.65, cy); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(cx, cy - rh * 0.6); ctx.lineTo(cx, cy + rh * 0.72); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - rw*0.65, cy); ctx.lineTo(cx + rw*0.65, cy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, cy - rh*0.6); ctx.lineTo(cx, cy + rh*0.72); ctx.stroke();
 
-      // Devor burjlari
       for (let i = 0; i < 8; i++) {
         const a = (i * Math.PI * 2) / 8;
-        const tx = cx + Math.cos(a) * rw;
-        const ty = cy + Math.sin(a) * rh;
         ctx.fillStyle = "#c9ae82"; ctx.strokeStyle = "#6e5634"; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(tx, ty, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx + Math.cos(a)*rw, cy + Math.sin(a)*rh, 13, 0, Math.PI*2); ctx.fill(); ctx.stroke();
       }
 
-      // Markaziy feruza gumbazli saroy (Registon uslubi)
       ctx.fillStyle = "#e8d8b7"; ctx.strokeStyle = "#8a6d43"; ctx.lineWidth = 2.5;
       ctx.fillRect(cx - 56, cy - 38, 112, 64); ctx.strokeRect(cx - 56, cy - 38, 112, 64);
-      // Peshayvon ark
-      ctx.fillStyle = "#17637a";
-      ctx.beginPath(); ctx.arc(cx, cy + 26, 20, Math.PI, 0); ctx.fill();
-      // Feruza gumbaz
+      ctx.fillStyle = "#17637a"; ctx.beginPath(); ctx.arc(cx, cy + 26, 20, Math.PI, 0); ctx.fill();
       const dg = ctx.createRadialGradient(cx - 10, cy - 52, 5, cx, cy - 38, 42);
       dg.addColorStop(0, "#5ad4ed"); dg.addColorStop(1, "#126d85");
-      ctx.fillStyle = dg;
-      ctx.beginPath(); ctx.arc(cx, cy - 38, 36, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(cx, cy - 38, 36, Math.PI, 0); ctx.fill();
       ctx.strokeStyle = "#e6b84d"; ctx.lineWidth = 3; ctx.stroke();
 
-      // Bino kartalari
       const b = city.buildings || {};
       const drawBld = (bx, by, icon, lbl, lvl) => {
         const built = lvl > 0;
-        ctx.fillStyle = built ? "#f2e5c9" : "rgba(30, 42, 34, 0.35)";
-        ctx.strokeStyle = built ? "#a8822a" : "rgba(255,255,255,0.4)";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.roundRect(bx - 46, by - 28, 92, 56, 10); ctx.fill(); ctx.stroke();
-        ctx.font = "22px sans-serif"; ctx.textAlign = "center";
-        ctx.fillText(icon, bx, by - 4);
-        ctx.font = "bold 11px sans-serif";
-        ctx.fillStyle = built ? "#24190c" : "#eef3f7";
+        ctx.fillStyle = built ? "#f2e5c9" : "rgba(25, 35, 28, 0.42)";
+        ctx.strokeStyle = built ? "#a8822a" : "rgba(255,255,255,0.45)"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(bx - 48, by - 28, 96, 56, 10); ctx.fill(); ctx.stroke();
+        ctx.font = "22px sans-serif"; ctx.textAlign = "center"; ctx.fillText(icon, bx, by - 4);
+        ctx.font = "bold 11px sans-serif"; ctx.fillStyle = built ? "#24190c" : "#eef3f7";
         ctx.fillText(built ? `${lbl} (${lvl})` : lbl, bx, by + 18);
       };
-      drawBld(cx - rw * 0.52, cy - rh * 0.25, "⚔️", "Kazarma", b.kazarma || 0);
-      drawBld(cx + rw * 0.52, cy - rh * 0.25, "🐎", "Otxona", b.otxona || 0);
-      drawBld(cx - rw * 0.45, cy + rh * 0.42, "🌾", "Ferma", b.ferma || 0);
-      drawBld(cx + rw * 0.45, cy + rh * 0.42, "🛡️", "Devor", city.wall || 0);
+      drawBld(cx - rw*0.52, cy - rh*0.25, "⚔️", "Kazarma", b.kazarma || 0);
+      drawBld(cx + rw*0.52, cy - rh*0.25, "🐎", "Otxona", b.otxona || 0);
+      drawBld(cx - rw*0.45, cy + rh*0.42, "🌾", "Ferma", b.ferma || 0);
+      drawBld(cx + rw*0.45, cy + rh*0.42, "🛡️", "Devor", city.wall || 0);
 
-      // Yuradigan soqchilar
-      const t = Date.now() * 0.001;
-      const guards = Math.min(8, Math.max(2, Math.floor(totalArmy(city.garrison) / 45)));
-      for (let i = 0; i < guards; i++) {
-        const ang = t * 0.55 + (i * Math.PI * 2) / guards;
-        const gx = cx + Math.cos(ang) * (rw * 0.36);
-        const gy = cy + 20 + Math.sin(ang) * (rh * 0.22);
-        ctx.fillStyle = FACTIONS[city.owner].color;
-        ctx.beginPath(); ctx.arc(gx, gy, 7.5, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.8; ctx.stroke();
-      }
+      const t = animTick * 0.015;
+      drawUnitSprite(cx + Math.cos(t)*85, cy + 28 + Math.sin(t)*28, "h_cav", city.owner === "temur" ? "p" : "e", animTick);
+      drawUnitSprite(cx + Math.cos(t+2.2)*95, cy + 28 + Math.sin(t+2.2)*30, "i_spe", city.owner === "temur" ? "p" : "e", animTick);
+      if ((city.garrison.eleph || 0) > 0) drawUnitSprite(cx - 35, cy + 48, "eleph", city.owner === "temur" ? "p" : "e", animTick);
 
-      ctx.fillStyle = "rgba(18, 26, 34, 0.78)";
-      ctx.beginPath(); ctx.roundRect(cx - 125, 14, 250, 32, 999); ctx.fill();
-      ctx.fillStyle = "#ffd66b";
-      ctx.font = "800 15px Georgia, serif";
-      ctx.textAlign = "center";
-      ctx.fillText(`${city.name} — Jonli Qal’a`, cx, 35);
+      ctx.fillStyle = "rgba(18, 22, 28, 0.82)";
+      ctx.beginPath(); ctx.roundRect(cx - 135, 14, 270, 32, 999); ctx.fill();
+      ctx.fillStyle = "#ffd66b"; ctx.font = "800 15px Georgia, serif"; ctx.textAlign = "center";
+      ctx.fillText(`${city.name} • ${sumGarrison(city.garrison)} askar`, cx, 35);
     }
 
     function drawBattle() {
-      const bg = ctx.createLinearGradient(0, 0, 0, ch);
-      bg.addColorStop(0, "#75a6bd"); bg.addColorStop(0.28, "#c2a878"); bg.addColorStop(1, "#9c8254");
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, cw, ch);
+      const sky = ctx.createLinearGradient(0, 0, 0, ch);
+      sky.addColorStop(0, "#4f7c99"); sky.addColorStop(0.22, "#c9b38b");
+      sky.addColorStop(0.25, "#b39666"); sky.addColorStop(1, "#7a613a");
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, cw, ch);
+
+      ctx.fillStyle = "rgba(92, 74, 52, 0.55)";
+      ctx.beginPath(); ctx.moveTo(0, ch * 0.25);
+      for (let i = 0; i <= 10; i++) ctx.lineTo((cw/10)*i, ch * 0.25 - (i%2===0 ? 12 : 34));
+      ctx.lineTo(cw, ch * 0.25); ctx.closePath(); ctx.fill();
+
       if (!battle) {
-        ctx.fillStyle = "#2b1d0e"; ctx.font = "700 16px sans-serif"; ctx.textAlign = "center";
-        ctx.fillText("Jang boshlash uchun xaritadan dushman shahrini tanlab «Hujum!» tugmasini bosing.", cw / 2, ch / 2);
+        ctx.fillStyle = "rgba(15, 20, 26, 0.72)";
+        ctx.beginPath(); ctx.roundRect(cw/2 - 220, ch/2 - 28, 440, 56, 12); ctx.fill();
+        ctx.fillStyle = "#ffd66b"; ctx.font = "700 14px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("Xaritadan dushman shahrini tanlab «Hujum!» tugmasini bosing.", cw/2, ch/2 + 5);
         return;
       }
+
       const sx = cw / 800, sy = ch / 460;
       ctx.save(); ctx.scale(sx, sy);
-      for (const u of battle.units) {
-        if (u.hp <= 0) continue;
-        ctx.fillStyle = u.team === "p" ? "#15849c" : "#b83232";
-        ctx.beginPath(); ctx.arc(u.x, u.y, u.type === "cat" ? 13 : u.type === "cav" ? 9 : 7, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.stroke();
-        ctx.fillStyle = "#111"; ctx.fillRect(u.x - 10, u.y - 16, 20, 3);
-        ctx.fillStyle = u.team === "p" ? "#7ae582" : "#ff8080"; ctx.fillRect(u.x - 10, u.y - 16, 20 * (u.hp / u.maxHp), 3);
+
+      const sorted = [...battle.units].filter(u => u.hp > 0).sort((a, b) => a.y - b.y);
+      for (const u of sorted) {
+        drawUnitSprite(u.x, u.y, u.type, u.team, animTick);
+        ctx.fillStyle = "rgba(0,0,0,0.65)"; ctx.fillRect(u.x - 11, u.y - 26, 22, 3.5);
+        ctx.fillStyle = u.team === "p" ? "#5ef09b" : "#ff6b6b";
+        ctx.fillRect(u.x - 11, u.y - 26, 22 * Math.max(0, u.hp / u.maxHp), 3.5);
       }
+
       for (const p of battle.projectiles) {
-        ctx.fillStyle = p.type === "cat" ? "#ffaa33" : "#fff";
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.type === "cat" ? 6 : 2.5, 0, Math.PI * 2); ctx.fill();
+        const t = p.life / p.maxLife;
+        const px = p.sx + (p.tx - p.sx) * t;
+        const py = p.sy + (p.ty - p.sy) * t - Math.sin(t * Math.PI) * (p.type === "treb" ? 95 : 28);
+        if (p.type === "treb") {
+          ctx.fillStyle = "#ff9922"; ctx.beginPath(); ctx.arc(px, py, 6.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#fff2b2"; ctx.beginPath(); ctx.arc(px-1.5, py-1.5, 2.5, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.strokeStyle = "#f7f0d4"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(px - 6, py); ctx.lineTo(px + 6, py); ctx.stroke();
+        }
       }
+
       for (const pt of battle.particles) {
-        ctx.fillStyle = pt.color; ctx.globalAlpha = pt.life / 14;
-        ctx.beginPath(); ctx.arc(pt.x, pt.y, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = pt.color; ctx.globalAlpha = Math.max(0, pt.life / 18);
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 3, 0, Math.PI * 2); ctx.fill();
       }
-      ctx.globalAlpha = 1; ctx.restore();
+      ctx.globalAlpha = 1;
+      ctx.restore();
+
       if (battle.ended) {
-        ctx.fillStyle = "rgba(10, 15, 22, 0.78)"; ctx.fillRect(0, ch / 2 - 42, cw, 84);
-        ctx.fillStyle = "#ffd66b"; ctx.font = "900 22px sans-serif"; ctx.textAlign = "center";
-        ctx.fillText(battle.result, cw / 2, ch / 2 + 7);
+        ctx.fillStyle = "rgba(12, 16, 22, 0.82)"; ctx.fillRect(0, ch/2 - 44, cw, 88);
+        ctx.fillStyle = "#ffd66b"; ctx.font = "900 22px Georgia, serif"; ctx.textAlign = "center";
+        ctx.fillText(battle.result, cw/2, ch/2 + 7);
       }
     }
 
     function loop() {
+      animTick++;
       if (state.view === "map") drawMap();
       else if (state.view === "base") drawBase();
       else { updateBattle(); drawBattle(); }
@@ -944,7 +1169,7 @@
     }
 
     // =========================================================================
-    // 6. HARAKATLAR VA UI
+    // 10. HARAKATLAR VA UI
     // =========================================================================
     function switchView(v) {
       state.view = v;
@@ -952,43 +1177,41 @@
       document.getElementById("tabBase").classList.toggle("active", v === "base");
       document.getElementById("tabBattle").classList.toggle("active", v === "battle");
       document.getElementById("mapControls").style.display = v === "map" ? "flex" : "none";
-      const hints = {
-        map: "Xaritani suring • + / − bilan yaqinlashtiring • Shahar ustiga bosing",
-        base: "Tanlangan shaharning jonli qal’asi • O‘ngdan bino quring",
-        battle: "Jonli jang maydoni — qilich, kamon, otliq va manjaniqlar!"
-      };
-      document.getElementById("stageHint").textContent = hints[v];
       SFX.click();
     }
-
     function toggleSound() {
       const on = SFX.toggle();
       document.getElementById("soundBtn").textContent = on ? "🔊 Ovoz" : "🔇 O‘chiq";
     }
-
+    function gatherResource(type) {
+      if (type === "gold") { state.gold += 65; addLog("Soliq yig‘ildi: +65 oltin."); }
+      else if (type === "food") { state.food += 90; addLog("Hosil yig‘ildi: +90 oziq."); }
+      else if (type === "wood") { state.wood += 55; addLog("O‘rmondan yog‘och keltirildi: +55 yog‘och."); }
+      SFX.coin(); renderUI();
+    }
     function nextYear() {
       state.year++;
       let gAdd = 0, fAdd = 0, wAdd = 0;
       state.cities.filter(c => c.owner === "temur").forEach(c => {
-        gAdd += c.incomeG;
-        fAdd += c.incomeF + (c.buildings?.ferma || 0) * 35;
-        wAdd += 35;
+        gAdd += c.incomeG + (c.buildings?.bozor || 0) * 45;
+        fAdd += c.incomeF + (c.buildings?.ferma || 0) * 45;
+        wAdd += 45 + (c.buildings?.yogoch || 0) * 35;
       });
+      // Faol savdo shartnomalaridan qo'shimcha oltin
+      if (state.diplomacy) {
+        Object.values(state.diplomacy).forEach(d => { if (d.trade) gAdd += 45; });
+      }
       state.gold += gAdd; state.food += fAdd; state.wood += wAdd;
-      SFX.click();
-      addLog(`Daromad olindi: +${gAdd} oltin, +${fAdd} oziq, +${wAdd} yog‘och.`);
+      SFX.coin();
+      addLog(`Yillik daromad: +${gAdd} oltin, +${fAdd} oziq, +${wAdd} yog‘och.`);
       renderUI();
     }
-
     function scoutCity() {
       const c = getSelectedCity();
       if (state.gold < 40) { addLog("Sohibxabar uchun 40 oltin kerak!"); return; }
       state.gold -= 40; c.scouted = true;
-      SFX.click();
-      addLog(`${c.name} haqida razvedka ma’lumoti olindi.`);
-      renderUI();
+      SFX.click(); addLog(`${c.name} razvedka qilindi (${sumGarrison(c.garrison)} askar).`); renderUI();
     }
-
     function build(key, name, costG, costW) {
       const c = getSelectedCity();
       if (c.owner !== "temur") return;
@@ -997,28 +1220,35 @@
       if (!c.buildings) c.buildings = {};
       c.buildings[key] = (c.buildings[key] || 0) + 1;
       if (key === "qala") c.wall++;
-      SFX.build();
-      addLog(`${c.name} da «${name}» qurildi!`);
-      renderUI();
+      SFX.build(); addLog(`${c.name} da «${name}» qurildi!`); renderUI();
     }
-
-    function recruit(type, name, costG, costF, amount) {
+    function recruit(key) {
       const c = getSelectedCity();
-      if (c.owner !== "temur") return;
-      if (state.gold < costG || state.food < costF) { addLog(`${name} uchun resurs yetarli emas.`); return; }
-      state.gold -= costG; state.food -= costF;
-      c.garrison[type] = (c.garrison[type] || 0) + amount;
-      SFX.sword();
-      addLog(`${c.name} da +${amount} ${name} qo‘shildi.`);
+      const def = UNIT_DEFS.find(u => u.key === key);
+      if (!def || c.owner !== "temur") return;
+      if (state.gold < def.costG || state.food < def.costF) { addLog(`${def.name} uchun resurs yetarli emas.`); return; }
+      state.gold -= def.costG; state.food -= def.costF;
+      c.garrison[key] = (c.garrison[key] || 0) + def.batch;
+      if (key === "eleph") SFX.elephant(); else if (key === "treb") SFX.siege(); else SFX.sword();
+      addLog(`${c.name} da +${def.batch} ${def.name} qo‘shildi.`);
       renderUI();
     }
 
     function renderUI() {
-      document.getElementById("yearLabel").textContent = `${state.year}-yil • Movarounnahr`;
+      const totals = getPlayerTotals();
+      document.getElementById("yearLabel").textContent = `${state.year}-yil • Buyuk Saltanat`;
       document.getElementById("resGold").textContent = state.gold;
       document.getElementById("resFood").textContent = state.food;
       document.getElementById("resWood").textContent = state.wood;
-      document.getElementById("resArmy").textContent = getPlayerArmy();
+      document.getElementById("resArmy").textContent = sumGarrison(totals);
+
+      document.getElementById("armyTray").innerHTML = UNIT_DEFS.map(u => `
+        <div class="tray-card">
+          <div class="t-ico">${u.icon}</div>
+          <div class="t-cnt">${totals[u.key] || 0}</div>
+          <div class="t-lbl">${u.short}</div>
+        </div>
+      `).join("");
 
       const c = getSelectedCity();
       const f = FACTIONS[c.owner] || FACTIONS.temur;
@@ -1033,25 +1263,43 @@
         <div class="stat-grid">
           <div class="stat-box"><div class="stat-label">Relyef</div><div class="stat-val">${c.terrain}</div></div>
           <div class="stat-box"><div class="stat-label">Daromad</div><div class="stat-val">+${c.incomeG} / +${c.incomeF}</div></div>
-          <div class="stat-box"><div class="stat-label">Garnizon</div><div class="stat-val">${showInfo ? totalArmy(c.garrison) + " askar" : "???"}</div></div>
+          <div class="stat-box"><div class="stat-label">Garnizon</div><div class="stat-val">${showInfo ? sumGarrison(c.garrison) + " askar" : "???"}</div></div>
           <div class="stat-box"><div class="stat-label">Devor</div><div class="stat-val">${showInfo ? c.wall + "-daraja" : "???"}</div></div>
         </div>
         <div class="action-stack">
           ${isMine
             ? `<button class="btn btn-cyan" onclick="switchView('base')">🏰 Jonli bazani ko‘rish</button>`
             : `
-              ${!c.scouted ? `<button class="btn" onclick="scoutCity()">🕵️ Sohibxabar yuborish (40 oltin)</button>` : ""}
-              <button class="btn btn-danger" onclick="startBattle(getSelectedCity())">⚔️ Hujum boshlash (Jang!)</button>
+              ${!c.scouted ? `<button class="btn" onclick="scoutCity()">🕵️ Sohibxabar (40 oltin)</button>` : ""}
+              <button class="btn btn-purple" onclick="openDiploModal()">📜 Elchi yuborish (Diplomatiya)</button>
+              <button class="btn btn-danger" onclick="openRallyModal()">⚔️ Hujum (Qo‘shinni birlashtirish)</button>
             `
           }
         </div>
       `;
 
+      document.getElementById("unitsList").innerHTML = UNIT_DEFS.map(u => `
+        <div class="unit-row">
+          <div class="item-info">
+            <div class="item-name">${u.icon} ${u.name}</div>
+            <div class="item-meta">💰 ${u.costG} • 🌾 ${u.costF} (+${u.batch})</div>
+            <div class="mini-stats">
+              <span>⚔️ <b>${u.atk}</b></span>
+              <span>🛡️ <b>${u.def}</b></span>
+              <span>❤️ <b>${u.hp}</b></span>
+            </div>
+          </div>
+          <button class="btn btn-gold" onclick="recruit('${u.key}')" ${!isMine ? "disabled" : ""}>Yollash</button>
+        </div>
+      `).join("");
+
       const bDefs = [
-        { k: "kazarma", n: "Kazarma", g: 60, w: 30, i: "⚔️" },
-        { k: "otxona", n: "Otxona", g: 80, w: 40, i: "🐎" },
-        { k: "ferma", n: "Ferma", g: 45, w: 25, i: "🌾" },
-        { k: "qala", n: "Qal’a devori", g: 90, w: 50, i: "🛡️" }
+        { k: "bozor",   n: "Bozor (+45 oltin/yil)", g: 55, w: 30, i: "🪙" },
+        { k: "ferma",   n: "Ferma (+45 oziq/yil)",  g: 45, w: 25, i: "🌾" },
+        { k: "yogoch",  n: "Yog‘ochxona (+35/yil)", g: 40, w: 20, i: "🪵" },
+        { k: "kazarma", n: "Kazarma",               g: 60, w: 30, i: "⚔️" },
+        { k: "otxona",  n: "Otxona",                g: 80, w: 40, i: "🐎" },
+        { k: "qala",    n: "Qal’a devori",          g: 90, w: 50, i: "🛡️" }
       ];
       document.getElementById("buildingsList").innerHTML = bDefs.map(bd => `
         <div class="build-row">
@@ -1060,22 +1308,6 @@
             <div class="item-meta">💰 ${bd.g} • 🪵 ${bd.w}</div>
           </div>
           <button class="btn" onclick="build('${bd.k}','${bd.n}',${bd.g},${bd.w})" ${!isMine ? "disabled" : ""}>Qurish</button>
-        </div>
-      `).join("");
-
-      const uDefs = [
-        { t: "inf", n: "Piyoda", g: 30, f: 40, a: 25, i: "🗡️" },
-        { t: "arc", n: "Kamonchi", g: 35, f: 35, a: 20, i: "🏹" },
-        { t: "cav", n: "Otliq", g: 55, f: 50, a: 15, i: "🐎" },
-        { t: "cat", n: "Manjaniq", g: 120, f: 60, a: 1, i: "💣" }
-      ];
-      document.getElementById("unitsList").innerHTML = uDefs.map(u => `
-        <div class="unit-row">
-          <div class="item-info">
-            <div class="item-name">${u.i} ${u.n} (+${u.a})</div>
-            <div class="item-meta">💰 ${u.g} • 🌾 ${u.f}</div>
-          </div>
-          <button class="btn btn-gold" onclick="recruit('${u.t}','${u.n}',${u.g},${u.f},${u.a})" ${!isMine ? "disabled" : ""}>Yollash</button>
         </div>
       `).join("");
 
